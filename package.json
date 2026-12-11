@@ -1,0 +1,58 @@
+{
+    "name": "fmail",
+    "version": "1.0.0",
+    "license": "MIT",
+    "private": true,
+    "type": "module",
+    "imports": {
+        "#ui/*": "./ui/*"
+    },
+    "workspaces": [
+        "docs",
+        "worker"
+    ],
+    "scripts": {
+        "dev": "node scripts/dev.mts",
+        "setup": "vite build --config mail/vite.config.ts --logLevel warn && node scripts/release.mts && vite --config setup/vite.config.ts",
+        "dev:offline": "node scripts/dev-offline.mts",
+        "demo": "node scripts/demo/build.mts && node scripts/demo/serve.mts",
+        "build": "vite build --config mail/vite.config.ts && node scripts/release.mts && vite build --config setup/vite.config.ts",
+        "deploy": "npm run build && cd setup && cf deploy",
+        "check": "(cd setup && cf workers types --quiet) && npm run check --workspace worker && npm run check --workspace docs && tsc -p mail && tsc -p setup && tsc -p setup/server && tsc -p scripts && biome check --diagnostic-level=warn ."
+    },
+    "dependencies": {
+        "@flaremail/worker": "*",
+        "@tanstack/react-query": "^5.108.7",
+        "@tanstack/react-router": "^1.171.0",
+        "@tiptap/extension-image": "^3.35.2",
+        "@tiptap/extension-text-align": "^3.35.2",
+        "@tiptap/extension-text-style": "^3.35.2",
+        "@tiptap/extensions": "^3.35.2",
+        "@tiptap/pm": "^3.35.2",
+        "@tiptap/react": "^3.35.2",
+        "@tiptap/starter-kit": "^3.35.2",
+        "idb-keyval": "^6.3.0",
+        "lucide-react": "^1.90.0",
+        "radix-ui": "^1.8.4",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "uqr": "^0.1.3",
+        "zod": "^4.6.7",
+        "zustand": "^5.1.0"
+    },
+    "devDependencies": {
+        "@biomejs/biome": "^2.6.10",
+        "@cloudflare/vite-plugin": "^2.0.3",
+        "@tailwindcss/vite": "^4.3.5",
+        "@types/node": "^26.6.12",
+        "@types/react": "^19.3.3",
+        "@types/react-dom": "^19.3.0",
+        "@vitejs/plugin-react": "^6.3.1",
+        "cf": "^1.1.0",
+        "playwright-core": "^1.66.0",
+        "tailwindcss": "^4.3.5",
+        "typescript": "~6.0.3",
+        "vite": "^8.4.2",
+        "wrangler": "^4.173.1"
+    }
+}

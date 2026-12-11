@@ -1,0 +1,11 @@
+node_modules/
+dist/
+!/worker/dist/
+.cloudflare/
+.wrangler/
+.dev.vars*
+.env*
+.DS_Store
+.workspace/
+*.tsbuildinfo
+setup/public/release/
