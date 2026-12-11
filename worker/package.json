@@ -1,0 +1,63 @@
+{
+    "name": "@flaremail/worker",
+    "version": "17.0.0",
+    "description": "The FlareMail mail Worker as a package: the Worker's bundle, its API contract and test mail",
+    "license": "MIT",
+    "type": "module",
+    "files": [
+        "dist"
+    ],
+    "exports": {
+        "./bundle": {
+            "types": "./dist/bundle.d.ts",
+            "default": "./dist/bundle.js"
+        },
+        "./contract": {
+            "types": "./dist/shared/contract.d.ts",
+            "default": "./dist/shared/contract.js"
+        },
+        "./password": {
+            "types": "./dist/shared/password.d.ts",
+            "default": "./dist/shared/password.js"
+        },
+        "./text": {
+            "types": "./dist/shared/text.d.ts",
+            "default": "./dist/shared/text.js"
+        },
+        "./search": {
+            "types": "./dist/shared/search.d.ts",
+            "default": "./dist/shared/search.js"
+        },
+        "./setup/*": {
+            "types": "./dist/setup/*.d.ts",
+            "default": "./dist/setup/*.js"
+        },
+        "./corpus": {
+            "types": "./dist/testing/corpus.d.ts",
+            "default": "./dist/testing/corpus.js"
+        },
+        "./seed": {
+            "types": "./dist/testing/seed.d.ts",
+            "default": "./dist/testing/seed.js"
+        }
+    },
+    "scripts": {
+        "build": "node scripts/build.mts",
+        "dev": "node scripts/dev-vars.mts && wrangler dev",
+        "replay": "node scripts/replay.mts && node scripts/replay-people.mts && node scripts/replay-passwords.mts && node scripts/replay-labels.mts && node scripts/replay-drafts.mts && node scripts/replay-webhooks.mts && node scripts/replay-upgrade.mts && node scripts/replay-addresses.mts && node scripts/replay-release.mts && node scripts/replay-copies.mts && node scripts/replay-search.mts && node scripts/replay-delivery.mts",
+        "seed": "node scripts/seed.mts",
+        "check": "node scripts/dev-vars.mts && wrangler types >/dev/null && tsc && tsc -p scripts && biome check --diagnostic-level=warn . && node scripts/build.mts --check"
+    },
+    "peerDependencies": {
+        "zod": "^4.6.7"
+    },
+    "devDependencies": {
+        "@biomejs/biome": "^2.6.10",
+        "@types/node": "^26.6.12",
+        "hono": "^4.13.24",
+        "postal-mime": "^4.2.1",
+        "typescript": "~6.0.3",
+        "wrangler": "^4.173.1",
+        "zod": "^4.6.7"
+    }
+}

@@ -1,0 +1,19 @@
+{
+    "compilerOptions": {
+        "target": "es2022",
+        "lib": ["es2024"],
+        "module": "es2022",
+        "moduleResolution": "bundler",
+        "types": ["node"],
+        "strict": true,
+        "skipLibCheck": true,
+        "isolatedModules": true,
+        "verbatimModuleSyntax": true,
+        "rewriteRelativeImportExtensions": true,
+        "declaration": true,
+        "rootDir": ".",
+        "outDir": "dist",
+        "newLine": "lf"
+    },
+    "include": ["shared/**/*.ts", "setup/**/*.ts", "testing/**/*.ts"]
+}

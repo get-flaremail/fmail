@@ -1,0 +1,13 @@
+{
+    "$schema": "../node_modules/wrangler/config-schema.json",
+    "name": "mail-dev",
+    "main": "src/index.ts",
+    "compatibility_date": "2026-12-01",
+    "observability": { "enabled": true },
+    "durable_objects": {
+        "bindings": [{ "name": "MAILBOX", "class_name": "Mailbox" }]
+    },
+    "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Mailbox"] }],
+    "r2_buckets": [{ "binding": "BLOBS", "bucket_name": "mail-dev" }],
+    "send_email": [{ "name": "EMAIL" }]
+}

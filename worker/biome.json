@@ -1,0 +1,117 @@
+{
+    "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+    "vcs": {
+        "enabled": true,
+        "clientKind": "git",
+        "useIgnoreFile": true
+    },
+    "files": {
+        "includes": [
+            "**",
+            "!**/*.md",
+            "!dist/**",
+            "!testing/released/**",
+            "!worker-configuration.d.ts"
+        ]
+    },
+    "assist": {
+        "actions": {
+            "source": {
+                "organizeImports": "on"
+            }
+        }
+    },
+    "linter": {
+        "enabled": true,
+        "domains": {
+            "astro": "none",
+            "drizzle": "none",
+            "next": "none",
+            "playwright": "none",
+            "qwik": "none",
+            "react": "none",
+            "reactNative": "none",
+            "solid": "none",
+            "svelte": "none",
+            "tailwind": "none",
+            "turborepo": "none",
+            "vue": "none"
+        },
+        "rules": {
+            "complexity": {
+                "preset": "all",
+                "noUselessTypeConstraint": "off",
+                "useSimplifiedLogicExpression": "off"
+            },
+            "correctness": {
+                "preset": "all",
+                "noUnresolvedImports": "off",
+                "useImportExtensions": {
+                    "level": "on",
+                    "fix": "unsafe"
+                }
+            },
+            "performance": {
+                "preset": "all",
+                "noNamespaceImport": "off"
+            },
+            "security": {
+                "preset": "all"
+            },
+            "style": {
+                "preset": "all",
+                "useTemplate": "off",
+                "noNonNullAssertion": "off",
+                "useBlockStatements": "off",
+                "noInferrableTypes": "off",
+                "noDefaultExport": "off",
+                "useNamingConvention": "off",
+                "useForOf": "off",
+                "noMagicNumbers": "off",
+                "noTernary": "off"
+            },
+            "suspicious": "off"
+        }
+    },
+    "formatter": {
+        "enabled": true,
+        "formatWithErrors": true,
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineWidth": 100,
+        "includes": ["**", "!package.json"]
+    },
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "single",
+            "quoteProperties": "preserve",
+            "trailingCommas": "es5",
+            "semicolons": "asNeeded"
+        }
+    },
+    "overrides": [
+        {
+            "includes": ["src/**"],
+            "javascript": {
+                "globals": ["FixedLengthStream", "HTMLRewriter"]
+            }
+        },
+        {
+            "includes": ["scripts/**", "testing/**"],
+            "linter": {
+                "rules": {
+                    "correctness": {
+                        "noNodejsModules": "off",
+                        "noProcessGlobal": "off"
+                    },
+                    "style": {
+                        "noProcessEnv": "off"
+                    },
+                    "performance": {
+                        "useTopLevelRegex": "off"
+                    }
+                }
+            }
+        }
+    ]
+}
