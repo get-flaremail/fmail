@@ -1,0 +1,158 @@
+@import "tailwindcss" source(none);
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+    color-scheme: light;
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --raised: #ffffff;
+    --sunken: #eef0f3;
+    --row-read: #f6f7f9;
+    --row-unread: #ffffff;
+    --hover: rgb(0 0 0 / 0.05);
+    --active: rgb(0 0 0 / 0.09);
+    --line: #e2e5e9;
+    --line-strong: #cbd0d7;
+    --fg: #1d2025;
+    --muted: #5d6470;
+    --faint: #8b929c;
+    --primary: #f6821f;
+    --on-primary: #1c1104;
+    --primary-top: #f6821f;
+    --primary-bottom: #ff500a;
+    --primary-border: #e44501;
+    --accent: #b4520a;
+    --inverse-accent: #f6821f;
+    --primary-soft: #fde9d3;
+    --selected: #fdf1e3;
+    --danger: #c5221f;
+    --danger-soft: #fce8e6;
+    --warning: #8a5300;
+    --warning-soft: #fff4d6;
+    --success: #137333;
+    --shadow: 0 8px 30px rgb(0 0 0 / 0.16), 0 1px 3px rgb(0 0 0 / 0.1);
+    --label-gray: #5f6368;
+    --label-red: #c5221f;
+    --label-orange: #b3530b;
+    --label-yellow: #8a6100;
+    --label-green: #18753a;
+    --label-teal: #00737a;
+    --label-blue: #1a62c9;
+    --label-purple: #8430ce;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --raised: #1a1a1a;
+    --sunken: #1f1f1f;
+    --row-read: #0e0e0e;
+    --row-unread: #171717;
+    --hover: rgb(255 255 255 / 0.06);
+    --active: rgb(255 255 255 / 0.11);
+    --line: rgb(255 255 255 / 0.08);
+    --line-strong: rgb(255 255 255 / 0.16);
+    --fg: #ededed;
+    --muted: #a1a1a1;
+    --faint: #7d7d7d;
+    --primary: #f6821f;
+    --on-primary: #1c1104;
+    --accent: #f6821f;
+    --inverse-accent: #b4520a;
+    --primary-soft: #4a2507;
+    --selected: #33200d;
+    --danger: #ff565f;
+    --danger-soft: #330a11;
+    --warning: #ffaf00;
+    --warning-soft: #2a1700;
+    --success: #00ca50;
+    --shadow: 0 8px 30px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.08);
+    --label-gray: #b4b8bd;
+    --label-red: #f28b82;
+    --label-orange: #fcad70;
+    --label-yellow: #fdd663;
+    --label-green: #81c995;
+    --label-teal: #78d9ec;
+    --label-blue: #8ab4f8;
+    --label-purple: #c58af9;
+}
+
+@theme inline {
+    --color-bg: var(--bg);
+    --color-surface: var(--surface);
+    --color-raised: var(--raised);
+    --color-sunken: var(--sunken);
+    --color-row-read: var(--row-read);
+    --color-row-unread: var(--row-unread);
+    --color-hover: var(--hover);
+    --color-active: var(--active);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --color-fg: var(--fg);
+    --color-muted: var(--muted);
+    --color-faint: var(--faint);
+    --color-primary: var(--primary);
+    --color-on-primary: var(--on-primary);
+    --color-primary-top: var(--primary-top);
+    --color-primary-bottom: var(--primary-bottom);
+    --color-primary-border: var(--primary-border);
+    --color-accent: var(--accent);
+    --color-inverse-accent: var(--inverse-accent);
+    --color-primary-soft: var(--primary-soft);
+    --color-selected: var(--selected);
+    --color-danger: var(--danger);
+    --color-danger-soft: var(--danger-soft);
+    --color-warning: var(--warning);
+    --color-warning-soft: var(--warning-soft);
+    --color-success: var(--success);
+    --color-label-gray: var(--label-gray);
+    --color-label-red: var(--label-red);
+    --color-label-orange: var(--label-orange);
+    --color-label-yellow: var(--label-yellow);
+    --color-label-green: var(--label-green);
+    --color-label-teal: var(--label-teal);
+    --color-label-blue: var(--label-blue);
+    --color-label-purple: var(--label-purple);
+    --shadow-float: var(--shadow);
+    --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 1px 2px rgb(0 0 0 / 0.06);
+    --font-sans:
+        ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+        sans-serif;
+}
+
+@layer base {
+    html,
+    body,
+    #root {
+        height: 100%;
+    }
+
+    body {
+        background: var(--bg);
+        color: var(--fg);
+        font-family: var(--font-sans);
+        font-size: 14px;
+        line-height: 1.4;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 1px;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    button:disabled {
+        cursor: default;
+    }
+
+    * {
+        scrollbar-color: var(--line-strong) transparent;
+        scrollbar-width: thin;
+    }
+}
