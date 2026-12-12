@@ -1,0 +1,15 @@
+{
+    "compilerOptions": {
+        "target": "es2024",
+        "lib": ["es2024", "dom"],
+        "module": "nodenext",
+        "moduleResolution": "nodenext",
+        "types": ["node"],
+        "strict": true,
+        "noUncheckedIndexedAccess": true,
+        "noEmit": true,
+        "skipLibCheck": true,
+        "allowImportingTsExtensions": true
+    },
+    "include": ["**/*.mts", "../mail/vite.config.ts", "../setup/vite.config.ts"]
+}
