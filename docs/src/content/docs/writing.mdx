@@ -1,0 +1,87 @@
+---
+title: Write and send
+summary: Write with formatting and files. Drafts save as you write, and replies open under the conversation.
+group: Mail
+order: 4
+---
+
+import { LIMITS, SIGNATURE_LINE } from '../../facts.ts'
+
+## Write a message
+
+Select **Compose**, or press <Keys keys={['c']} />. The message opens in a window at the bottom right. You can keep several open side by side, and **Minimize** a window to keep it out of the way.
+
+<Figure shot="compose.webp" alt="A new message, open at the bottom right of the inbox" caption="A new message" />
+
+Type an address in **To**, and press Enter or type a comma. The app suggests people that you wrote to and people who wrote to you. Add **Cc** and **Bcc** with their buttons. You can also paste a list of addresses. A message goes to {LIMITS.recipients} recipients at most.
+
+**From** shows when you have more than one address. A reply comes from the address that the conversation came to.
+
+## Formatting
+
+The tools are below the text:
+
+| Tool | What it does |
+| --- | --- |
+| Text size | Small, Normal, Large or Huge |
+| Bold, Italic, Underline, Strikethrough | The style of the selected text |
+| Text color | Black, Gray, Red, Orange, Green, Blue or Purple |
+| Link | A web address for the selected text |
+| Bulleted list, Numbered list, Quote | Lists and quotes |
+| Align left, Align center, Align right | The alignment of the paragraph |
+| Remove formatting | Plain text again |
+
+Images that you paste or drop into the text go into the message itself. **Plain text** turns the message into text without formatting, and asks first, because it removes the images in the text.
+
+## Signatures
+
+Each address has a signature, which starts new messages and replies from it. When you change **From**, the signature changes too, unless you edited it. A new address starts with the signature "{SIGNATURE_LINE}". Change or remove it in **Settings**, under [Addresses](/docs/addresses/).
+
+## Files
+
+Select **Attach files**, or drop files on the message. They upload at once, and **Send** waits until they are done.
+
+- A message can have up to {LIMITS.files} files.
+- Sent mail can be at most {LIMITS.message}, and files grow by about a third when they are sent. So the files of one message can add up to about 18 MB.
+
+## Drafts
+
+A draft saves a moment after you stop typing. The bottom of the message says **Saving…**, **Draft saved** or **Not saved**. When the mailbox cannot be reached, the tab keeps the draft until it can save it. **Save and close** closes the window, and **Drafts** in the sidebar lists your drafts.
+
+**Who sees this draft** shares a draft: **Only me**, or **Everyone with** the address that it is from. The others see it as **Shared by** you, and can finish and send it.
+
+<Note>
+
+When the same draft changes on another device, the message says so. Choose **Keep this version** or **Use the other version**.
+
+</Note>
+
+## Reply and forward
+
+**Reply**, **Reply all** and **Forward** are at the bottom of a conversation, and the keys <Keys keys={['r']} />, <Keys keys={['a']} /> and <Keys keys={['f']} /> do the same for its last message. The reply opens in place, under the conversation, with the earlier message quoted. A forward takes the files of the message along.
+
+<Figure shot="reply.webp" alt="A reply, open under its conversation" caption="A reply opens under the conversation" />
+
+**Open in a window** moves a reply into a window of its own, so that you can read other mail while you write.
+
+## Send
+
+Select **Send**, or press Ctrl+Enter (⌘+Enter on a Mac). The message waits for 5 seconds, with **Undo**, then goes. **View message** opens it in Sent.
+
+When Cloudflare does not send a message, the message opens again and says why:
+
+| The message says | What to do |
+| --- | --- |
+| Cloudflare's free plan sends only to verified addresses … | Verify the address in setup, then send again. See below. |
+| Cloudflare's sending quota for today is used up. | The draft is saved. Send it tomorrow. |
+| Many messages were sent in a short time. | Wait a minute, then send again. |
+| Cloudflare does not send to one of the recipients … | Earlier mail to that address bounced, or was reported as spam. |
+| Sending from this address is not set up yet. | Turn sending on for its domain, under Domain in setup. |
+
+## Send on the free plan
+
+On Cloudflare's free plan, mail goes only to addresses that you verified. When you write to someone else, the message opens again with a link, **Verify in the setup app**. It opens setup's Recipients with the address filled in. Cloudflare mails that address a link, and once someone opens it, you can send again.
+
+<Figure shot="send-not-verified.webp" alt="A message that Cloudflare did not send, with the link to verify the recipient" caption="A recipient who is not verified yet" />
+
+The app remembers the recipients that Cloudflare refused, and marks them the next time you write to them. Workers Paid removes this limit. See [Limits and the free plan](/docs/limits/).

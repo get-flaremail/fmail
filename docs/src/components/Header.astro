@@ -1,0 +1,196 @@
+---
+import Icon from './Icon.astro'
+
+const SECTIONS = [
+    { href: '/#features', label: 'Features' },
+    { href: '/#privacy', label: 'Privacy' },
+    { href: '/#setup', label: 'Setup' },
+    { href: '/#faq', label: 'Questions' },
+    { href: '/docs/', label: 'Docs' },
+]
+
+const inDocs = Astro.url.pathname.startsWith('/docs/')
+---
+
+<header class="top">
+    <div class="top-in">
+        <a class="brand" href="/" aria-label="FlareMail, home">
+            <img src="/favicon.svg" alt="" width="28" height="28" />
+            <span>FlareMail</span>
+        </a>
+        <nav class="top-nav" aria-label="Sections">
+            {SECTIONS.map((section) => <a href={section.href} aria-current={inDocs && section.href === '/docs/' ? 'page' : undefined}>{section.label}</a>)}
+        </nav>
+        <div class="top-end">
+            <button class="theme" type="button" aria-label="Theme: same as the system">
+                <Icon name="monitor" class="theme-system" />
+                <Icon name="sun" class="theme-light" />
+                <Icon name="moon" class="theme-dark" />
+            </button>
+            <a class="btn btn-primary btn-sm" href="https://setup.flaremail.app/">Set up yours</a>
+        </div>
+    </div>
+</header>
+
+<style>
+    .top {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        border-bottom: 1px solid var(--line);
+        background: var(--top-bg);
+        -webkit-backdrop-filter: blur(16px) saturate(1.5);
+        backdrop-filter: blur(16px) saturate(1.5);
+    }
+
+    @supports (animation-timeline: scroll()) {
+        .top {
+            animation: top-solid linear both;
+            animation-timeline: scroll();
+            animation-range: 0 80px;
+        }
+    }
+
+    @keyframes top-solid {
+        from {
+            border-bottom-color: rgb(228 233 241 / 0);
+            background-color: rgb(255 255 255 / 0);
+            -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+        }
+    }
+
+    .top-in {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 24px;
+        max-width: var(--frame);
+        height: calc(var(--header) - 1px);
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+
+    .top .brand {
+        justify-self: start;
+    }
+
+    .top-nav {
+        display: flex;
+        gap: 32px;
+    }
+
+    .top-nav a {
+        color: var(--ink-2);
+        font-size: 14.5px;
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+
+    .top-nav a:hover,
+    .top-nav a[aria-current="page"] {
+        color: var(--ink);
+    }
+
+    .theme {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border: 0;
+        border-radius: 999px;
+        background: none;
+        color: var(--ink-2);
+        cursor: pointer;
+        transition:
+            color 0.2s,
+            background-color 0.2s;
+    }
+
+    .theme:hover {
+        background: var(--chip);
+        color: var(--ink);
+    }
+
+    .theme .icon {
+        width: 18px;
+        height: 18px;
+    }
+
+    .theme-light,
+    .theme-dark,
+    :global([data-theme-choice="light"]) .theme-system,
+    :global([data-theme-choice="dark"]) .theme-system {
+        display: none;
+    }
+
+    :global([data-theme-choice="light"]) .theme-light,
+    :global([data-theme-choice="dark"]) .theme-dark {
+        display: block;
+    }
+
+    .top-end {
+        display: flex;
+        justify-self: end;
+        align-items: center;
+        gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+        .top-nav {
+            display: none;
+        }
+
+        .top-in {
+            grid-template-columns: 1fr auto;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .top-in {
+            padding: 0 16px;
+        }
+    }
+</style>
+
+<script>
+    import { NIGHT_MEDIA, THEME_KEY, type ThemeChoice } from '../theme.ts'
+
+    const NEXT: Record<ThemeChoice, ThemeChoice> = { system: 'light', light: 'dark', dark: 'system' }
+    const LABELS: Record<ThemeChoice, string> = {
+        system: 'Theme: same as the system',
+        light: 'Theme: light',
+        dark: 'Theme: dark',
+    }
+
+    const root = document.documentElement
+    const systemDark = matchMedia('(prefers-color-scheme: dark)')
+    const button = document.querySelector('.theme')
+
+    const choiceNow = (): ThemeChoice => {
+        const choice = root.dataset.themeChoice
+        return choice === 'light' || choice === 'dark' ? choice : 'system'
+    }
+
+    function show(choice: ThemeChoice) {
+        root.dataset.themeChoice = choice
+        root.dataset.theme =
+            choice === 'dark' || (choice === 'system' && systemDark.matches) ? 'dark' : 'light'
+        button?.setAttribute('aria-label', LABELS[choice])
+    }
+
+    button?.addEventListener('click', () => {
+        const choice = NEXT[choiceNow()]
+        try {
+            localStorage.setItem(THEME_KEY, choice)
+        } catch {
+        }
+        for (const night of document.querySelectorAll('[data-night]')) {
+            night.setAttribute('media', NIGHT_MEDIA[choice])
+        }
+        show(choice)
+    })
+
+    systemDark.addEventListener('change', () => show(choiceNow()))
+    show(choiceNow())
+</script>

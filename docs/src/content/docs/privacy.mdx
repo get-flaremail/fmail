@@ -1,0 +1,44 @@
+---
+title: Privacy and security
+summary: Your mail is stored in your own Cloudflare account. This page says what our servers see, and how the apps keep your mail safe.
+group: Running it
+order: 13
+---
+
+## Where your mail is
+
+In your Cloudflare account, and nowhere else. A Durable Object holds the mailbox: its conversations, people and settings. R2 holds each message as it arrived, its text and its files. Both show in your Cloudflare dashboard, and removing the mailbox can delete them.
+
+## What our servers see
+
+| Server | What it sees |
+| --- | --- |
+| **setup.flaremail.app** | Your API token and Cloudflare's answers, while setup works. It stores nothing, and logs only the route, method and status of each request. Your mail never passes through it. |
+| **notifications.flaremail.app** | Only for the phone app. For each new message: the sender, the address that it came to, and the subject. With previews off, only "New mail". |
+| **inbox.flaremail.app** | Serves the mail app's files. Your accounts are kept in the browser, which connects to your mailbox directly. |
+
+Once a day, each mailbox also asks the setup app whether a newer release is out. FlareMail adds nothing to a mailbox that counts or tracks it.
+
+## Your API token
+
+Setup keeps the token in a cookie, `__Host-fmail-token`, which is `HttpOnly`, `Secure` and `SameSite=Strict`. Scripts on the page cannot read it, and setup's server accepts it only from setup's own pages. It lasts 400 days, or until you choose **Forget the token**.
+
+The mail app never sees the token. Setup needs it only while you manage the mailbox, so you can delete it in the Cloudflare dashboard, and make a new one when you need setup again.
+
+## Passwords and devices
+
+Your password does not leave your device. The app stretches it with PBKDF2-SHA256, in 600,000 rounds, and the mailbox stores only a hash of the result. After many wrong passwords, the mailbox makes the next try wait.
+
+At the mailbox's own address, the mail app signs in with a cookie that page scripts cannot read. The phone app and inbox.flaremail.app hold a token of their device instead. **Remove** under **Settings**, **Devices** signs a device out at once.
+
+## Mail in your browser
+
+- When HTML mail arrives, the mailbox removes its scripts, frames and forms. The app shows it in a frame where no script runs, and that shows images only through your mailbox.
+- Images from the web come through your mailbox, so their senders do not see your address. You can also have the app ask first.
+- The mail app loads nothing from other sites, and refuses to be shown inside another site's page.
+
+<Note>
+
+FlareMail is open source. Its code shows everything on this page, and you can [run your own copy of setup](/docs/self-host/).
+
+</Note>

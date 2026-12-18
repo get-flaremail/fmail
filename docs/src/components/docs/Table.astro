@@ -1,0 +1,41 @@
+---
+import Keys from './Keys.astro'
+
+type Cell = string | { code: string } | { strong: string } | { keys: readonly string[] }
+
+interface Props {
+    head: readonly string[]
+    rows: readonly (readonly Cell[])[]
+}
+
+const { head, rows } = Astro.props
+---
+
+<div class="table">
+    <table>
+        <thead>
+            <tr>{head.map((title) => <th scope="col">{title}</th>)}</tr>
+        </thead>
+        <tbody>
+            {
+                rows.map((row) => (
+                    <tr>
+                        {row.map((cell) => (
+                            <td>
+                                {typeof cell === 'string' ? (
+                                    cell
+                                ) : 'code' in cell ? (
+                                    <code>{cell.code}</code>
+                                ) : 'strong' in cell ? (
+                                    <strong>{cell.strong}</strong>
+                                ) : (
+                                    <Keys keys={cell.keys} />
+                                )}
+                            </td>
+                        ))}
+                    </tr>
+                ))
+            }
+        </tbody>
+    </table>
+</div>

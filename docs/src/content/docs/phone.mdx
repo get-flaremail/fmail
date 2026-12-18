@@ -1,0 +1,54 @@
+---
+title: Phone app and several accounts
+summary: The phone app reads and sends the same mail, with notifications. In a browser, inbox.flaremail.app holds several mailboxes at once.
+group: Your mailbox
+order: 9
+---
+
+## The phone app
+
+The phone app for iPhone and Android has the same mail as the web app. It signs in to a mailbox in one of three ways:
+
+- With the mailbox's address, your username and your password.
+- With a link: an invitation, or a link from setup.
+- With a Cloudflare API token. The phone app then sets up a mailbox by itself, as the setup app does.
+
+<Phones
+    shots={[
+        {
+            shot: 'phone-connect.webp',
+            alt: "The phone app's Connect Cloudflare screen, with Sign In with a Password, Sign In with a Link, and a token",
+        },
+        { shot: 'phone-accounts.webp', alt: "The phone app's list of mailboxes" },
+    ]}
+/>
+
+The app holds several mailboxes, and switches between them. To sign in a browser, scan the QR code in that browser. See [Approve a new device](/docs/people/#approve-a-new-device).
+
+## Notifications
+
+When mail arrives for one of your addresses, the mailbox sends a notification to the phones of the people who have that address. Mail in **Other addresses** sends none. The web app shows no notifications.
+
+The notification passes through FlareMail's notification service, on its way to Apple or Google. With previews on, it holds the sender, the address that the mail came to, and the subject. With previews off, it says only "New mail".
+
+<Note>
+
+The text of the mail never goes to the notification service. See [Privacy and security](/docs/privacy/).
+
+</Note>
+
+## inbox.flaremail.app
+
+[inbox.flaremail.app](https://inbox.flaremail.app/) is the same mail app, on our address instead of yours. Sign in there with the mailbox's address, your username and your password, or paste a link. The mailbox's address is where it opens, such as `fmail-example-com-ab12cd34ef.you.workers.dev`. Its owner finds it in setup, under **Mail app**.
+
+<Figure shot="hosted-sign-in.webp" alt="The sign-in page of inbox.flaremail.app" caption="Signing in at inbox.flaremail.app" />
+
+It holds several accounts: **Add another account** in the account menu adds one, and the menu switches between them. **Sign out** removes one account from the browser, and **Sign out of all accounts** removes them all.
+
+The accounts are kept in the browser, which connects to each mailbox directly. Our server keeps nothing, and your mail does not pass through it.
+
+<Note kind="warning">
+
+There, the page's scripts can read your sign-in token, and Safari deletes it after seven days without a visit. When a mailbox does not answer, the message is less exact. If you mind these, open the mailbox at its own address on workers.dev.
+
+</Note>

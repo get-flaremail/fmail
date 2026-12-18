@@ -1,0 +1,111 @@
+---
+import { Code } from 'astro:components'
+
+interface Props {
+    code: string
+    lang: 'ts' | 'json' | 'sh' | 'text'
+    title: string
+}
+
+const { code, lang, title } = Astro.props
+---
+
+<figure class="code">
+    <figcaption>
+        <span>{title}</span>
+        <button type="button" data-copy hidden><span aria-live="polite">Copy</span></button>
+    </figcaption>
+    <Code code={code.trim()} lang={lang} theme="css-variables" />
+</figure>
+
+<script>
+    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+        const label = button.querySelector('span')
+        button.hidden = false
+        button.addEventListener('click', async () => {
+            const code = button.closest('figure')?.querySelector('pre')?.textContent ?? ''
+            try {
+                await navigator.clipboard.writeText(code)
+            } catch {
+                return
+            }
+            if (!label) return
+            label.textContent = 'Copied'
+            setTimeout(() => {
+                label.textContent = 'Copy'
+            }, 1600)
+        })
+    }
+</script>
+
+<style>
+    .code {
+        margin: 28px 0;
+        overflow: hidden;
+        border-radius: 14px;
+        background: var(--mist);
+        box-shadow: inset 0 0 0 1px var(--line);
+    }
+
+    figcaption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 10px 8px 16px;
+        border-bottom: 1px solid var(--line);
+        color: var(--ink-3);
+        font-size: 12.5px;
+        font-weight: 500;
+    }
+
+    button {
+        padding: 3px 9px;
+        border: 0;
+        border-radius: 7px;
+        background: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        transition:
+            background-color 0.2s,
+            color 0.2s;
+    }
+
+    button:hover {
+        background: var(--chip);
+        color: var(--ink);
+    }
+
+    .code :global(pre) {
+        margin: 0;
+        padding: 14px 16px;
+        overflow-x: auto;
+        background: none !important;
+        font: 13px / 1.7 var(--mono);
+    }
+
+    .code :global(code) {
+        font: inherit;
+    }
+
+    .code {
+        --astro-code-foreground: var(--ink);
+        --astro-code-token-comment: var(--ink-3);
+        --astro-code-token-keyword: #8a3ffc;
+        --astro-code-token-string: #1d7a52;
+        --astro-code-token-string-expression: #1d7a52;
+        --astro-code-token-constant: #b4530a;
+        --astro-code-token-function: #2462d3;
+        --astro-code-token-parameter: var(--ink-2);
+        --astro-code-token-punctuation: var(--ink-3);
+        --astro-code-token-link: var(--link);
+    }
+
+    :global([data-theme="dark"]) .code {
+        --astro-code-token-keyword: #c3a6ff;
+        --astro-code-token-string: #8fdcb0;
+        --astro-code-token-string-expression: #8fdcb0;
+        --astro-code-token-constant: #ffb47a;
+        --astro-code-token-function: #86b4ff;
+    }
+</style>

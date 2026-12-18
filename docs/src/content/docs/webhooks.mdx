@@ -1,0 +1,59 @@
+---
+title: Webhooks
+summary: A webhook posts each new message to an address of yours on the web, signed as Standard Webhooks sign requests.
+group: Your mailbox
+order: 10
+---
+
+import { LIMITS } from '../../facts.ts'
+import verifyWebhook from './verify-webhook.ts?raw'
+import { EXAMPLE, FIELD_ROWS, RETRIES, WORKER } from './webhooks.ts'
+
+## Add a webhook
+
+Owners add webhooks in the mail app:
+
+1. Open **Settings**, then **Webhooks**, and select **Add a webhook**.
+2. Fill in the **Address on the web**. It starts with `https://`.
+3. Under **Mail of**, tick the addresses whose mail it gets. With none ticked, it gets the mail of every address.
+4. Tick **Include the text of each message** if your service needs the text. Without it, the webhook gets the sender, the subject and a snippet.
+
+Each webhook has its own secret, which starts with `whsec_`. **Show** and **Copy** are next to it. A mailbox can have {LIMITS.webhooks} webhooks.
+
+<Figure shot="settings-webhooks.webp" alt="Settings, Webhooks, with one webhook, its secret and its deliveries" caption="Settings, Webhooks" />
+
+## What the mailbox sends
+
+When a message arrives for one of the addresses, the mailbox sends a `POST` with a JSON body to each webhook that wants it. Mail in **Other addresses** sends nothing. The event's `type` is `message.received`, and its `timestamp` says when the mailbox made it.
+
+<CodeBlock code={EXAMPLE} lang="json" title="The body of a request" />
+
+These are the fields of `data`:
+
+<Table head={['Field', 'What it holds']} rows={FIELD_ROWS} />
+
+## Check the signature
+
+Each request has three headers: `webhook-id`, `webhook-timestamp` in seconds, and `webhook-signature`. The signature is `v1,` and the base64 HMAC-SHA256 of the id, the timestamp and the body, joined by dots. Its key is the part of the secret after `whsec_`, decoded from base64.
+
+Any library for [Standard Webhooks](https://www.standardwebhooks.com) can check it. Or use this function, which needs nothing else:
+
+<CodeBlock code={verifyWebhook} lang="ts" title="verify-webhook.ts" />
+
+In a Worker, with the secret in a secret of the Worker:
+
+<CodeBlock code={WORKER} lang="ts" title="index.ts" />
+
+<Note>
+
+Every try of one delivery has the same `webhook-id`, so your service can skip a delivery that it has already handled.
+
+</Note>
+
+## Answers and tries
+
+Your service has 10 seconds to answer with a status in the 200s. The mailbox does not follow redirects, so a redirect counts as a failure.
+
+A delivery that fails is tried again {RETRIES.length} times: after {RETRIES.join(', ')}. That is about a day. When the last try fails, the mailbox switches the webhook off, and its card says why. Switch it on again when your service works.
+
+**Send a test** sends an event of the type `webhook.test`, once, even when the webhook is off. Each webhook's card lists its last 20 deliveries, with their answers.

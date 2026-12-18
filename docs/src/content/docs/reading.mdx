@@ -1,0 +1,86 @@
+---
+title: Read and organize mail
+summary: The mail app keeps your mail in conversations, as Gmail does. This page shows where things are, and how to sort them.
+group: Mail
+order: 3
+---
+
+import { LIMITS } from '../../facts.ts'
+
+## The sidebar
+
+| View | What it holds |
+| --- | --- |
+| Inbox | New mail for the addresses on your list. Its count is of the conversations with unread mail. |
+| Starred | The conversations that you starred, outside the trash. |
+| Sent | The conversations that you wrote in, the newest first. |
+| Drafts | Your drafts, and the drafts that others share with you. |
+| Archive | The conversations that you archived, and those that you started, until someone replies. |
+| Other addresses | For owners: mail for addresses at your domain that are not on your list. |
+| Trash | Deleted conversations. The mailbox deletes them for good after 30 days. |
+
+Under **Addresses**, each of your addresses shows its unread count, and selecting it shows only its mail. It appears when you have more than one address. Under **Labels** are your labels. At the bottom, **used** shows the size of the whole mailbox.
+
+On a screen narrower than a laptop's, the sidebar opens from the menu button at the top left.
+
+## Conversations
+
+Select a conversation to read it. Its unread messages and its last message are open, and older messages are folded to one line each. Select a folded message to open it. Selecting **to** under a sender shows every address of the message, its date and its subject.
+
+<Figure shot="conversation.webp" alt="A conversation of three messages, with the last one open" caption="A conversation, with its toolbar at the top" />
+
+Each message has a **More** menu, with **Reply**, **Reply all**, **Forward** and **Show original**. **Show original** shows the message as it arrived, with the results of its SPF, DKIM and DMARC checks, and a **Download** button for the whole message.
+
+<Note kind="warning">
+
+When the domain of a sender did not confirm that it sent a message, the message says so: "It may be forged." Treat its links with care.
+
+</Note>
+
+## Select several conversations
+
+Tick the box of each conversation, or use the **Select** menu above the list: **All**, **None**, **Read**, **Unread**, **Starred** or **Not starred**. It selects on the page that you see. A page has 50 conversations, and **Newer** and **Older** turn the pages.
+
+The toolbar then has **Archive**, **Move to the trash**, **Mark as read** or **Mark as unread**, **Labels**, and **More**, with stars. Each row also has its own buttons when you point at it.
+
+<Figure shot="inbox-selected.webp" alt="Two selected conversations, and the toolbar for them" caption="The toolbar for selected conversations" />
+
+After you archive or delete, a message at the bottom of the screen has **Undo** for a few seconds.
+
+## Archive and trash
+
+**Archive** takes a conversation out of the inbox and keeps it. **Move to inbox** brings it back. A reply to an archived conversation brings it back to the inbox by itself, even from the trash.
+
+**Move to the trash** deletes a conversation. The trash keeps it for 30 days, then the mailbox deletes it for good. In the trash, **Delete forever** deletes at once, and **Empty the trash now** deletes everything in it. Neither can be undone.
+
+<Figure shot="trash.webp" alt="The trash, with a note about its 30 days" caption="The trash" />
+
+<Note>
+
+The archive, the trash, stars and what is read are the same for everyone who has an address. Labels are your own.
+
+</Note>
+
+## Labels
+
+Select the **+** next to **Labels** in the sidebar, give the label a name and a color, and select **Create**. There are eight colors: Gray, Red, Orange, Yellow, Green, Teal, Blue, Purple.
+
+To label a conversation, select **Labels** in the toolbar, or press <Keys keys={['l']} />, and tick the labels in the **Label as** menu. The menu can also make a new label. To take a label off, select the **×** on its tag at the top of the conversation.
+
+<Figure shot="labels-menu.webp" alt="The Label as menu, with four labels and New label" caption="The Label as menu" />
+
+To rename, recolor or delete a label, point at it in the sidebar and open its menu. Deleting a label leaves its conversations where they are. A label's view shows its conversations from everywhere but the trash.
+
+Each person has up to {LIMITS.labels} labels. A name has up to 80 characters, and two names cannot differ only in capital letters.
+
+## Images and files
+
+Images from the web come through your mailbox, which hides your address from the sender. To also hide when you open a message, open **Settings**, then **General**, and choose **Ask before showing images from the web**. A message then shows **Show images** above its text.
+
+Files are listed under a message. Pictures open in a viewer, with **Download**. Other files download when you select them.
+
+Mail written in HTML shows in a frame where no script runs. The mailbox removes scripts, forms and frames from it when it arrives.
+
+## Other addresses
+
+Your mailbox gets the mail of every address at your domain. Mail for an address that is not on your list waits in **Other addresses**, without notifications. Owners see this view, and can choose to refuse such mail instead. See [Addresses](/docs/addresses/).

@@ -1,0 +1,303 @@
+---
+import { NIGHT_MEDIA } from '../theme.ts'
+import Clouds from './Clouds.astro'
+
+const SIZES = '(min-width: 1260px) 1180px, (max-width: 640px) 760px, 94vw'
+---
+
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero-sky" aria-hidden="true">
+        <Clouds name="cloud-puff" class="puff puff-left" />
+        <Clouds name="cloud-puff" class="puff puff-right" />
+    </div>
+
+    <div class="hero-copy">
+        <h1 id="hero-title">Like Gmail, but under your <em>control</em>.</h1>
+        <p class="hero-lede">Runs in your own Cloudflare account, no external servers read your email.</p>
+        <div class="actions">
+            <a class="btn btn-primary btn-lg" href="https://setup.flaremail.app/">Set up yours</a>
+            <a class="btn btn-glass btn-lg" href="https://inbox.flaremail.app/demo/">Try the demo</a>
+        </div>
+    </div>
+
+    <div class="hero-stage">
+        <Clouds name="clouds-back" class="clouds clouds-back" />
+        <figure class="window">
+            <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <picture>
+                <source
+                    media={NIGHT_MEDIA.system}
+                    srcset="/images/inbox-dark-1280.webp 1280w, /images/inbox-dark.webp 2560w"
+                    sizes={SIZES}
+                    data-night
+                />
+                <img
+                    src="/images/inbox-1280.webp"
+                    srcset="/images/inbox-1280.webp 1280w, /images/inbox.webp 2560w"
+                    sizes={SIZES}
+                    width="1280"
+                    height="800"
+                    alt="The FlareMail inbox: conversations with labels, two addresses at one domain, and the labels Family, Receipts, Travel and Work."
+                    fetchpriority="high"
+                />
+            </picture>
+        </figure>
+        <Clouds name="clouds-front" class="clouds clouds-front" />
+    </div>
+</section>
+
+<style>
+    h1 {
+        margin: 0;
+    }
+
+    .hero {
+        position: relative;
+        isolation: isolate;
+        margin-top: calc(var(--header) * -1);
+        padding-top: var(--header);
+        overflow: hidden;
+    }
+
+    .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background:
+            radial-gradient(1100px 620px at 84% -12%, rgb(255 255 255 / 0.75), transparent 70%),
+            radial-gradient(1500px 560px at 50% 100%, rgb(255 226 206 / 0.55), transparent 70%),
+            var(--sky-gradient);
+    }
+
+    .hero-sky {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .puff-left {
+        top: 150px;
+        left: calc(50% - 980px);
+        width: 600px;
+        opacity: 0.9;
+    }
+
+    .puff-right {
+        top: 340px;
+        right: calc(50% - 1080px);
+        width: 680px;
+        opacity: 0.75;
+        scale: -1 1;
+    }
+
+    .hero-copy {
+        position: relative;
+        z-index: 2;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 104px 24px 0;
+        text-align: center;
+    }
+
+    h1 {
+        margin-top: 24px;
+        font: 400 clamp(54px, 4.6vw + 30px, 104px) / 0.97 var(--serif);
+        letter-spacing: -0.022em;
+        text-wrap: balance;
+    }
+
+    .hero-lede {
+        max-width: 640px;
+        margin: 26px auto 0;
+        color: var(--ink-2);
+        font-size: 19px;
+        line-height: 1.55;
+        text-wrap: balance;
+    }
+
+    .hero .actions {
+        justify-content: center;
+    }
+
+    .hero-stage {
+        position: relative;
+        margin-top: 80px;
+        padding-bottom: 190px;
+    }
+
+    .hero-stage::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        z-index: 4;
+        height: 150px;
+        background: linear-gradient(transparent, var(--bg));
+    }
+
+    .clouds-back {
+        top: 0;
+        z-index: 1;
+        translate: -50% -22%;
+        -webkit-mask-image: linear-gradient(#000 62%, transparent 92%);
+        mask-image: linear-gradient(#000 62%, transparent 92%);
+    }
+
+    .clouds-front {
+        bottom: 0;
+        z-index: 3;
+    }
+
+    .window {
+        position: relative;
+        z-index: 2;
+        width: min(1180px, 100% - 48px);
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 14px;
+        background: var(--window);
+        box-shadow:
+            0 0 0 1px rgb(12 26 48 / 0.08),
+            0 30px 60px -24px rgb(28 60 120 / 0.4),
+            0 90px 120px -50px rgb(28 60 120 / 0.3);
+    }
+
+    .window-bar {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        height: 36px;
+        padding: 0 15px;
+        border-bottom: 1px solid var(--window-line);
+    }
+
+    .window-bar i {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--dots);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .hero-copy > * {
+            animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+
+        .hero-copy > :nth-child(2) {
+            animation-delay: 0.06s;
+        }
+
+        .hero-copy > :nth-child(3) {
+            animation-delay: 0.12s;
+        }
+
+        .hero-copy > :nth-child(n + 4) {
+            animation-delay: 0.18s;
+        }
+
+        .window {
+            animation: rise 1.2s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+            --rise: 48px;
+        }
+
+        .puff-left {
+            animation: drift 26s ease-in-out infinite alternate;
+        }
+
+        .puff-right {
+            animation: drift 32s ease-in-out infinite alternate-reverse;
+        }
+    }
+
+    @keyframes rise {
+        from {
+            opacity: 0;
+            transform: translateY(var(--rise, 14px));
+        }
+    }
+
+    @keyframes drift {
+        to {
+            transform: translateX(60px);
+        }
+    }
+
+    @media (max-width: 640px) {
+        .hero-copy {
+            padding-top: 64px;
+        }
+
+        .hero-lede {
+            font-size: 17px;
+        }
+
+        .hero-stage {
+            margin-top: 56px;
+            padding-bottom: 120px;
+        }
+
+        .window {
+            width: 760px;
+            margin-left: 20px;
+            border-radius: 12px;
+        }
+
+        .clouds-front {
+            bottom: -20px;
+        }
+
+        .puff-left {
+            top: 120px;
+            left: -260px;
+            width: 380px;
+        }
+
+        .puff-right {
+            top: 380px;
+            right: -300px;
+            width: 420px;
+        }
+    }
+
+    :global([data-theme="dark"]) .hero::before {
+        background:
+            radial-gradient(1100px 620px at 84% -12%, rgb(120 150 230 / 0.26), transparent 70%),
+            radial-gradient(1500px 560px at 50% 100%, rgb(110 80 190 / 0.22), transparent 70%),
+            linear-gradient(#050b1c 0%, #0a1531 30%, #112149 55%, #182c5a 78%, #1d315f 100%);
+    }
+
+    :global([data-theme="dark"]) .hero-sky::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+            radial-gradient(circle at 20px 30px, rgb(255 255 255 / 0.9) 1px, transparent 1.5px),
+            radial-gradient(circle at 130px 90px, rgb(255 255 255 / 0.6) 0.8px, transparent 1.3px),
+            radial-gradient(circle at 240px 170px, rgb(255 255 255 / 0.85) 1.2px, transparent 1.7px),
+            radial-gradient(circle at 310px 50px, rgb(255 255 255 / 0.5) 0.8px, transparent 1.3px),
+            radial-gradient(circle at 390px 220px, rgb(255 255 255 / 0.7) 1px, transparent 1.5px),
+            radial-gradient(circle at 80px 200px, rgb(255 255 255 / 0.55) 0.9px, transparent 1.4px);
+        background-size: 430px 270px;
+        opacity: 0.7;
+        -webkit-mask-image:
+            radial-gradient(560px 300px at 50% 360px, transparent 70%, #000 100%),
+            linear-gradient(#000 120px, transparent 560px);
+        mask-image:
+            radial-gradient(560px 300px at 50% 360px, transparent 70%, #000 100%),
+            linear-gradient(#000 120px, transparent 560px);
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+    }
+
+    :global([data-theme="dark"]) .window {
+        box-shadow:
+            0 0 0 1px rgb(255 255 255 / 0.1),
+            0 30px 60px -24px rgb(0 0 0 / 0.7),
+            0 90px 120px -50px rgb(0 0 0 / 0.5);
+    }
+
+    :global([data-theme="dark"]) .puff {
+        opacity: 0.7;
+    }
+</style>

@@ -1,0 +1,62 @@
+---
+title: Search
+summary: "Search finds words in your mail, and reads the operators that Gmail uses, such as from: and has:attachment."
+group: Mail
+order: 5
+---
+
+import { LIMITS, PLACES, SPANS, STATES } from '../../facts.ts'
+
+## Words
+
+Type words in **Search mail** at the top, or press <Keys keys={['/']} /> to get there. Search looks in the subject, the people's names and addresses, the text, and the names of files.
+
+- A word finds the words that start with it, so `invo` finds "invoice". Capital letters and accents do not matter.
+- All the words must be in the same message.
+- Quotes do not make a phrase: `"hello world"` finds the two words anywhere in a message.
+- The trash is left out, unless you search `in:trash` or `in:anywhere`.
+
+## Operators
+
+Operators narrow a search, as they do in Gmail. Write each one without a space after its colon, and combine as many as you need: `from:lena has:attachment after:2026/12/01`.
+
+| Operator | What it finds | Example |
+| --- | --- | --- |
+| `from:` | The sender's name or address | `from:priya` |
+| `to:` | A recipient in To or Cc, and in Bcc of the mail that you sent | `to:tom` |
+| `subject:` | Words in the subject | `subject:invoice` |
+| `label:` | A label, by its name. Put a name with spaces in quotes. | `label:"Book club"` |
+| `has:attachment` | Mail with a file. Images inside the text do not count. | `has:attachment` |
+| `larger:` | Mail larger than a size, in bytes, K or M | `larger:5M` |
+| `smaller:` | Mail smaller than a size | `smaller:500K` |
+| `after:` | Mail from that day on, as YYYY/MM/DD or YYYY-MM-DD | `after:2026/12/01` |
+| `before:` | Mail from before that day | `before:2027/01/01` |
+| `in:` | One place: <Codes values={PLACES} /> | `in:archive` |
+| `is:` | One state: <Codes values={STATES} /> | `is:unread` |
+| `-` | Leaves out mail with the word | `-newsletter` |
+
+For `larger:` and `smaller:`, K is 1,024 bytes and M is 1,024 K. `after:` includes its day, and `before:` ends where its day starts. An operator that the mailbox does not know is searched as a word.
+
+## Search options
+
+The button at the right end of the search box opens the search options. They write the operators for you, and show the ones that the box already has.
+
+<Figure shot="search-options.webp" alt="The search options, with From, To, Subject, Has the words, Doesn't have, Size, Date within and Search" caption="The search options" />
+
+- **From**, **To**, **Subject**, **Has the words** and **Doesn't have** take words.
+- **Size** is **greater than** or **less than** an amount in MB or KB.
+- **Date within** is a span before and after a day: {SPANS.map((span) => span.label).join(', ')}.
+- **Search** chooses where to look: all mail, one place, the starred or unread mail, or one of your labels.
+- **Has attachment** finds mail with files.
+
+## Good to know
+
+- A conversation is found when one of its messages has everything that you search for.
+- Dates are days in the time zone of your browser.
+- Search reads the first {LIMITS.conditions} words and operators, and says what it leaves out.
+
+<Note>
+
+Gmail's `older_than:`, `newer_than:`, `OR` and `-from:` do not work here. Use `after:` and `before:`, or two searches.
+
+</Note>

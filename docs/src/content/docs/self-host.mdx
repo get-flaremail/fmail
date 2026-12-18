@@ -1,0 +1,43 @@
+---
+title: Run your own setup app
+summary: The setup app is the same code that runs at setup.flaremail.app. Run it on your computer, or put your own copy in your Cloudflare account.
+group: Running it
+order: 14
+---
+
+## On your computer
+
+This works on a day when setup.flaremail.app is busy, and when you would rather not use our copy. In a copy of FlareMail's source code, with Node.js:
+
+<CodeBlock
+    lang="sh"
+    title="Terminal"
+    code={`npm install
+npm run setup      # on this computer, at http://localhost:5173`}
+/>
+
+<Note kind="warning">
+
+Safari does not keep the token's cookie on an address that starts with `http://localhost`. Use another browser for a copy on your computer.
+
+</Note>
+
+## In your Cloudflare account
+
+The copy is a Worker named `flaremail-setup`, in the account that you log in to:
+
+<CodeBlock
+    lang="sh"
+    title="Terminal"
+    code={`npx cf auth login
+FMAIL_DOMAIN=setup.example.com npm run deploy`}
+/>
+
+Two settings come from the environment, so that no file needs an edit:
+
+| Setting | What it does |
+| --- | --- |
+| `FMAIL_DOMAIN` | The address of your copy, such as setup.example.com. The mail app that your copy installs links back to it. Without it, the copy is on workers.dev only, and the mail app links to setup.flaremail.app. |
+| `PUSH_URL` | The notification service that your mailboxes use for phones. It is FlareMail's own unless you set it. An empty value turns notifications off for the mailboxes that your copy installs. |
+
+The mailboxes that your copy installs look for upgrades at your copy.

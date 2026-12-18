@@ -1,0 +1,302 @@
+---
+import Icon from './Icon.astro'
+import type { IconName } from './icons.ts'
+
+const POINTS: { icon: IconName; title: string; text: string }[] = [
+    {
+        icon: 'key',
+        title: "Setup's server stores nothing",
+        text: 'Your API token stays in your browser, in a cookie that page scripts cannot read.',
+    },
+    {
+        icon: 'shield',
+        title: 'The mail app never sees the token',
+        text: 'It talks only to your Worker. You sign in with a username and a password that your mailbox keeps.',
+    },
+]
+---
+
+<section class="section split split-flip" id="privacy" aria-labelledby="privacy-title">
+    <div class="head">
+        <h2 id="privacy-title">Your mail stays in your account.</h2>
+        <p class="lede">One Worker in your Cloudflare account receives, keeps, and sends your email. It also serves the mail app, at its own address.</p>
+        <ul class="points">
+            {
+                POINTS.map((point) => (
+                    <li>
+                        <Icon name={point.icon} />
+                        <div><h3>{point.title}</h3><p>{point.text}</p></div>
+                    </li>
+                ))
+            }
+        </ul>
+    </div>
+
+    <figure
+        class="flow"
+        aria-label="How mail moves: mail from anyone goes to Email Routing in your Cloudflare account, then to your Worker, which keeps it in a Durable Object and R2. You read it in the web or phone app."
+    >
+        <div class="flow-node">
+            <span class="flow-icon"><Icon name="mail" /></span>
+            <div><b>Mail from anyone</b><small>to an address at your domain</small></div>
+        </div>
+        <div class="flow-account">
+            <p class="flow-name"><Icon name="cloud" />Your Cloudflare account</p>
+            <div class="flow-node">
+                <span class="flow-icon"><Icon name="route" /></span>
+                <div><b>Email Routing</b><small>receives it</small></div>
+            </div>
+            <div class="flow-node flow-worker">
+                <span class="flow-icon"><Icon name="server" /></span>
+                <div><b>Your Worker</b><small>keeps it, sends mail, serves the app</small></div>
+                <ul class="flow-stores">
+                    <li><Icon name="database" />Durable Object<small>messages</small></li>
+                    <li><Icon name="drive" />R2<small>files</small></li>
+                </ul>
+            </div>
+        </div>
+        <div class="flow-node">
+            <span class="flow-icon"><Icon name="monitor" /></span>
+            <div><b>You</b><small>in the web or phone app</small></div>
+        </div>
+    </figure>
+</section>
+
+<style>
+    .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 80px;
+    }
+
+    .split h2 {
+        font-size: clamp(40px, 1.8vw + 26px, 52px);
+    }
+
+    .split-flip .head {
+        order: 2;
+    }
+
+    .points {
+        display: grid;
+        gap: 24px;
+        margin-top: 36px;
+    }
+
+    .points li {
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr);
+        align-content: start;
+        column-gap: 16px;
+    }
+
+    .points .icon {
+        grid-row: span 2;
+        width: 40px;
+        height: 40px;
+        padding: 10px;
+        border-radius: 12px;
+        background: linear-gradient(to bottom, var(--tint), var(--tint-soft));
+        box-shadow: inset 0 0 0 1px var(--tint-line);
+        color: var(--link);
+    }
+
+    .points h3 {
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: -0.005em;
+    }
+
+    .points p {
+        margin-top: 4px;
+        color: var(--ink-2);
+        font-size: 15.5px;
+        line-height: 1.6;
+    }
+
+    .flow {
+        --spine: 67px;
+        position: relative;
+        display: grid;
+        gap: 30px;
+        padding: 40px 36px;
+        border-radius: 24px;
+        background: linear-gradient(to bottom, var(--flow-top), var(--paper) 70%);
+        box-shadow: inset 0 0 0 1px var(--line);
+    }
+
+    .flow::before,
+    .flow::after {
+        content: "";
+        position: absolute;
+        top: 64px;
+        bottom: 64px;
+        z-index: 1;
+    }
+
+    .flow::before {
+        left: calc(var(--spine) - 1px);
+        width: 2px;
+        background: linear-gradient(to bottom, var(--track), var(--track-end));
+    }
+
+    .flow::after {
+        left: calc(var(--spine) - 6px);
+        width: 12px;
+        background:
+            radial-gradient(
+                circle,
+                var(--sky) 3.5px,
+                rgb(61 127 240 / 0.22) 4px,
+                rgb(61 127 240 / 0.22) 6px,
+                transparent 6.5px
+            )
+            50% 0 / 12px 12px no-repeat;
+    }
+
+    .flow-node {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: 14px;
+    }
+
+    .flow > .flow-node {
+        margin-left: 7px;
+    }
+
+    .flow-node > div {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .flow-icon {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: var(--card);
+        box-shadow: var(--lift);
+    }
+
+    .flow-node b {
+        display: block;
+        font-size: 15.5px;
+        font-weight: 600;
+    }
+
+    .flow-node small {
+        display: block;
+        color: var(--ink-3);
+        font-size: 13.5px;
+    }
+
+    .flow-account {
+        position: relative;
+        display: grid;
+        gap: 30px;
+        padding: 56px 24px 24px 5.5px;
+        border: 1.5px dashed var(--account-line);
+        border-radius: 20px;
+        background: linear-gradient(to bottom, var(--account-top), var(--account-end));
+    }
+
+    .flow-name {
+        position: absolute;
+        top: 16px;
+        left: 18px;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--link);
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .flow-name .icon {
+        width: 18px;
+        height: 18px;
+    }
+
+    .flow-stores {
+        display: flex;
+        flex-basis: 100%;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 14px 0 0 62px;
+    }
+
+    .flow-stores li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 36px;
+        padding: 0 12px;
+        border-radius: 11px;
+        background: var(--card);
+        box-shadow: 0 0 0 1px var(--card-line);
+        font-size: 13px;
+        font-weight: 550;
+        white-space: nowrap;
+    }
+
+    .flow-stores .icon {
+        width: 16px;
+        height: 16px;
+        color: var(--link);
+    }
+
+    .flow-stores small {
+        display: inline;
+        font-size: 12.5px;
+        font-weight: 400;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .flow::after {
+            animation: travel 4.6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+        }
+    }
+
+    @keyframes travel {
+        from {
+            background-position-y: 0%;
+        }
+
+        to {
+            background-position-y: 100%;
+        }
+    }
+
+    @media (max-width: 1100px) {
+        .split {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 56px;
+        }
+
+        .split-flip .head {
+            order: 0;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .flow {
+            --spine: 47px;
+            padding: 28px 16px;
+        }
+
+        .flow-account {
+            padding-right: 14px;
+        }
+
+        .flow-stores {
+            margin-left: 48px;
+        }
+    }
+</style>

@@ -1,0 +1,61 @@
+---
+title: Limits and the free plan
+summary: A mailbox fits Cloudflare's free plan. These are the limits that count, and what FlareMail does near them.
+group: Running it
+order: 12
+---
+
+import { FREE_PLAN, LIMITS } from '../../facts.ts'
+
+## The free plan's limits
+
+| What | On the free plan |
+| --- | --- |
+| Worker requests | {FREE_PLAN.requests} a day |
+| Database rows written | {FREE_PLAN.rowsWritten} a day |
+| Database rows read | {FREE_PLAN.rowsRead} a day |
+| Mailbox databases | {FREE_PLAN.database} |
+| Files in R2 | {FREE_PLAN.files}, free on every plan |
+
+The limits are for the whole Cloudflare account, so every other Worker in it counts too. The daily counts start again at midnight UTC. Setup's [Usage](/docs/manage/) shows where the account stands.
+
+## What the mail app shows
+
+A banner at the top of the mail app warns before a limit and at it:
+
+| Banner | When | What happens |
+| --- | --- | --- |
+| 80% of Cloudflare's free storage is used | The database or the files reach 80% of their limit, or more | Delete mail with large files, or empty the trash. |
+| The mailbox is full | The databases reach {FREE_PLAN.database} | New mail is delayed, and finally bounced. Delete mail, or empty the trash. |
+| Cloudflare's free storage is used up | The files reach {FREE_PLAN.files} | Cloudflare bills the storage above that. Delete mail with large files. |
+| Cloudflare's daily limit is reached | The day's Worker requests are used up | New mail is delayed, and the app works again after midnight UTC. |
+
+<Note>
+
+When a daily limit stops new mail, the sender's server keeps it and tries again later, so it arrives when the limit starts again.
+
+</Note>
+
+## Sending
+
+On the free plan, Cloudflare sends mail only to addresses that you verified. Add them under Recipients in [setup](/docs/manage/). Cloudflare also sets a daily quota of mail for the account. Setup's Usage shows it as **Mail sent today**.
+
+See [Write and send](/docs/writing/) for what the app says when Cloudflare does not send a message.
+
+## Limits of the mail app
+
+| What | At most |
+| --- | --- |
+| Files in one message | {LIMITS.files} |
+| A sent message, with its files | {LIMITS.message} |
+| Recipients of one message | {LIMITS.recipients} |
+| Labels of one person | {LIMITS.labels} |
+| Drafts of one person | {LIMITS.drafts} |
+| Webhooks of one mailbox | {LIMITS.webhooks} |
+| Words and operators in one search | {LIMITS.conditions} |
+
+## Workers Paid
+
+When your account outgrows the free plan, Cloudflare's [Workers Paid](https://developers.cloudflare.com/workers/platform/pricing/) plan costs $5 a month. It includes 10 million requests a month with no daily limit, bills a larger database instead of refusing it, and sends mail to any address.
+
+FlareMail costs nothing on either plan. On Workers Paid, the mail app and setup stop warning about the daily limits and the {FREE_PLAN.database} database limit.

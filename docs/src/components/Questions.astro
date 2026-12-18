@@ -1,0 +1,78 @@
+---
+const QUESTIONS = [
+    {
+        question: 'Is the free plan enough?',
+        answer: "Yes. Cloudflare's free plan allows 100,000 Worker requests a day. The mail app shows a banner when storage runs low, or when the day's requests are used up.",
+    },
+    {
+        question: 'Can I send mail to anyone?',
+        answer: 'On the free plan, Cloudflare delivers only to addresses that you verified. The mail app tells you when a recipient needs it, and links to the right screen in setup. On a paid Workers plan, sending is open.',
+    },
+    {
+        question: 'What does it cost?',
+        answer: "FlareMail is free and open source, under the MIT license. You pay for your domain, and Cloudflare's free plan runs the rest.",
+    },
+    {
+        question: 'Who can read my mail?',
+        answer: 'You, and the people that you give an address to. The mail stays in your Cloudflare account, and the mail app talks only to your Worker.',
+    },
+    {
+        question: 'Can I run setup myself?',
+        answer: 'Yes. The setup app is the same code that runs at setup.flaremail.app. Run it on your computer, or put a copy in your own Cloudflare account.',
+    },
+    {
+        question: 'What if I stop using it?',
+        answer: 'Setup removes the mailbox, and mail for your domain goes where it went before. You choose whether to keep the mailbox with all of its mail, or to delete it.',
+    },
+]
+---
+
+<section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="head head-center">
+        <h2 id="faq-title">Good to know.</h2>
+    </div>
+    <dl class="faq">
+        {
+            QUESTIONS.map((item) => (
+                <div>
+                    <dt>{item.question}</dt>
+                    <dd>{item.answer}</dd>
+                </div>
+            ))
+        }
+    </dl>
+</section>
+
+<style>
+    .faq {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 64px;
+        max-width: 980px;
+        margin: 56px auto 0;
+    }
+
+    .faq > div {
+        padding: 28px 0;
+        border-top: 1px solid var(--line);
+    }
+
+    .faq dt {
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+    }
+
+    .faq dd {
+        margin-top: 8px;
+        color: var(--ink-2);
+        font-size: 15.5px;
+        line-height: 1.65;
+    }
+
+    @media (max-width: 900px) {
+        .faq {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+</style>

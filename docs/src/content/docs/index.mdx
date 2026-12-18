@@ -1,0 +1,44 @@
+---
+title: Introduction
+summary: FlareMail is a mail app in the style of Gmail. It runs in your own Cloudflare account, on Cloudflare's free plan, and gets the mail of every address at your domain.
+group: Get started
+order: 1
+---
+
+import { FREE_PLAN } from '../../facts.ts'
+
+## How it works
+
+FlareMail has three parts. Your mail is kept in the first one, in your own Cloudflare account.
+
+| Part | Where it runs | What it does |
+| --- | --- | --- |
+| **Your mailbox** | Your Cloudflare account | One Worker receives mail through Email Routing, keeps it in a Durable Object and in R2, and sends mail. It also serves the mail app, at its workers.dev address. |
+| **The setup app** | [setup.flaremail.app](https://setup.flaremail.app/) | Installs, upgrades and removes your mailbox, with a Cloudflare API token. It also shows your domain's state, the account's usage and, on the free plan, its verified recipients. |
+| **The phone app** | Your iPhone or Android phone | Mail with notifications, and setup built in. |
+
+You open the mail app at your mailbox's own address on workers.dev. You can also open it at [inbox.flaremail.app](https://inbox.flaremail.app/), which keeps your accounts in your browser.
+
+## What you need
+
+- A Cloudflare account.
+- A domain on Cloudflare that uses Cloudflare DNS. Its mail must not go to another provider, such as Google Workspace or Microsoft 365.
+- R2, turned on once in the Cloudflare dashboard. Cloudflare asks you to confirm a subscription there, and up to {FREE_PLAN.files} of files is free.
+- About five minutes.
+
+## What it costs
+
+FlareMail is free and open source, with the MIT License. A mailbox fits Cloudflare's free plan, which allows {FREE_PLAN.requests} Worker requests a day for the whole account, {FREE_PLAN.database} for mailbox databases, and {FREE_PLAN.files} of files in R2.
+
+On the free plan, Cloudflare sends mail only to addresses that you verified. [Limits and the free plan](/docs/limits/) lists every limit, and what Workers Paid changes.
+
+## Where to go next
+
+<Cards
+    cards={[
+        { href: '/docs/setup/', title: 'Set up your mailbox', text: 'Connect your Cloudflare account and choose a domain.' },
+        { href: 'https://inbox.flaremail.app/demo/', title: 'Try the demo', text: 'The mail app with made-up mail, in your browser.' },
+        { href: '/docs/reading/', title: 'Read and organize mail', text: 'Conversations, the archive, labels and stars.' },
+        { href: '/docs/privacy/', title: 'Privacy and security', text: 'Where your mail is, and what our servers see.' },
+    ]}
+/>

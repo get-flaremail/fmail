@@ -1,0 +1,11 @@
+---
+import { icons } from './icons.ts'
+---
+
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+    {
+        Object.entries(icons).map(([name, paths]) => (
+            <symbol id={`i-${name}`} viewBox="0 0 24 24" set:html={paths} />
+        ))
+    }
+</svg>

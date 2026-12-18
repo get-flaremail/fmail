@@ -1,0 +1,74 @@
+---
+import Icon from './Icon.astro'
+import type { IconName } from './icons.ts'
+
+const PRODUCTS: { icon: IconName; name: string }[] = [
+    { icon: 'route', name: 'Email Routing' },
+    { icon: 'server', name: 'Workers' },
+    { icon: 'database', name: 'Durable Objects' },
+    { icon: 'drive', name: 'R2' },
+]
+---
+
+<section class="strip" aria-labelledby="strip-title">
+    <h2 id="strip-title">Runs on Cloudflare's free plan, in your own account</h2>
+    <ul>
+        {
+            PRODUCTS.map((product) => (
+                <li><Icon name={product.icon} />{product.name}</li>
+            ))
+        }
+    </ul>
+</section>
+
+<style>
+    .strip {
+        padding: 64px var(--pad) 72px;
+        text-align: center;
+    }
+
+    .strip h2 {
+        margin: 0;
+        color: var(--ink-3);
+        font: 500 15px / 1.5 var(--sans);
+        letter-spacing: 0;
+    }
+
+    .strip ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px 56px;
+        margin-top: 28px;
+    }
+
+    .strip li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--strip);
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+    }
+
+    .strip .icon {
+        width: 24px;
+        height: 24px;
+        stroke-width: 1.7;
+    }
+
+    @media (max-width: 640px) {
+        .strip {
+            padding: 48px var(--pad) 56px;
+        }
+
+        .strip ul {
+            gap: 14px 28px;
+        }
+
+        .strip li {
+            font-size: 17px;
+        }
+    }
+</style>

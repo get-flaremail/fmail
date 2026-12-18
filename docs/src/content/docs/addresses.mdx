@@ -1,0 +1,52 @@
+---
+title: Addresses
+summary: Your mailbox gets the mail of every address at your domain. You choose the addresses that go to the inbox, and how each one signs its mail.
+group: Your mailbox
+order: 7
+---
+
+import { SIGNATURE_LINE } from '../../facts.ts'
+
+## Add an address
+
+Owners add addresses in the mail app:
+
+1. Open **Settings**, then **Addresses**.
+2. Under **Add an address**, type the part before the @. With several domains, choose the domain too.
+3. Select **Add the address**.
+
+If the address received catch-all emails, they will be part of the new inbox. An address with a plus belongs to the address without it, so mail for `alex+shop@` goes to `alex@`.
+
+<Figure shot="settings-addresses.webp" alt="Settings, Addresses, with Add an address, and the name and signature of an address" caption="Settings, Addresses" />
+
+The first address of a new mailbox brings a welcome message, which says where your mail is stored.
+
+## Name and signature
+
+Each address has its own:
+
+- **Name that recipients see**. Without one, mail shows your own name from **General**.
+- **Signature**. New messages and replies from the address start with it.
+
+A new address starts with the signature "{SIGNATURE_LINE}". Change it or remove it here, and select **Save**. The name and signature are the same for everyone who has the address.
+
+## Forward a copy
+
+An owner can set **Forward a copy to**, which sends a copy of each message for the address to another inbox. Cloudflare forwards a copy only to an address that your account verified. Under Recipients, [setup](/docs/manage/) sends that address a link from Cloudflare, and the copies go once someone opens it.
+
+## Mail for other addresses
+
+Mail for an address at your domain that is not on the list still comes to the mailbox. Under **Mail for other addresses**, an owner chooses what happens to it:
+
+- **Keep it in Other addresses, without notifications**. This is the choice of a new mailbox.
+- **Refuse it, so that the sender learns that the address does not exist**.
+
+## Remove an address
+
+Removing an address stops its mail from coming to the inbox, and the people who have it lose it. Its conversations stay, in **Other addresses**.
+
+<Note>
+
+Members see only their own addresses here. They can change their names and signatures. Owners add, remove and give addresses. See [People and devices](/docs/people/).
+
+</Note>

@@ -1,0 +1,37 @@
+---
+import Devices from '../components/Devices.astro'
+import Features from '../components/Features.astro'
+import Finale from '../components/Finale.astro'
+import Hero from '../components/Hero.astro'
+import OpenSource from '../components/OpenSource.astro'
+import Privacy from '../components/Privacy.astro'
+import Questions from '../components/Questions.astro'
+import Setup from '../components/Setup.astro'
+import Strip from '../components/Strip.astro'
+import Layout from '../layouts/Layout.astro'
+---
+
+<Layout
+    title="FlareMail · Like Gmail, but under your control"
+    description="Runs in your own Cloudflare account, no external servers read your email."
+    preview="A mail app for your own domain, in your own Cloudflare account. Free and open source."
+>
+    <Hero />
+    <main id="main" class="frame">
+        <Strip />
+        <hr class="rule" />
+        <Features />
+        <hr class="rule" />
+        <Privacy />
+        <hr class="rule" />
+        <Setup />
+        <hr class="rule" />
+        <Devices />
+        <hr class="rule" />
+        <OpenSource />
+        <hr class="rule" />
+        <Questions />
+        <hr class="rule" />
+        <Finale />
+    </main>
+</Layout>

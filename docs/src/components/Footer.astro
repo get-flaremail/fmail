@@ -1,0 +1,113 @@
+---
+const COLUMNS = [
+    {
+        title: 'Use it',
+        links: [
+            { href: 'https://setup.flaremail.app/', label: 'Set up yours' },
+            { href: 'https://inbox.flaremail.app/demo/', label: 'Try the demo' },
+            { href: '/docs/', label: 'Docs' },
+        ],
+    },
+    {
+        title: 'FlareMail',
+        links: [
+            { href: '/#features', label: 'Features' },
+            { href: '/#privacy', label: 'Privacy' },
+            { href: '/#setup', label: 'Setup' },
+            { href: '/#faq', label: 'Questions' },
+        ],
+    },
+]
+---
+
+<footer class="foot frame">
+    <hr class="rule" />
+    <div class="foot-in">
+        <div class="foot-brand">
+            <a class="brand" href="/"><img src="/favicon.svg" alt="" width="24" height="24" /><span>FlareMail</span></a>
+            <p>Take back control of your email.</p>
+        </div>
+        <nav class="foot-links" aria-label="More">
+            {
+                COLUMNS.map((column) => (
+                    <div>
+                        <h2>{column.title}</h2>
+                        {column.links.map((link) => <a href={link.href}>{link.label}</a>)}
+                    </div>
+                ))
+            }
+        </nav>
+    </div>
+    <p class="foot-note">© 2026 the FlareMail authors. MIT License.</p>
+</footer>
+
+<style>
+    .foot-links a {
+        color: var(--ink-2);
+        font-size: 14.5px;
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+
+    .foot-links a:hover {
+        color: var(--ink);
+    }
+
+    .foot-in {
+        display: flex;
+        justify-content: space-between;
+        gap: 48px;
+        padding: 64px var(--pad) 48px;
+    }
+
+    .foot-brand p {
+        max-width: 280px;
+        margin-top: 14px;
+        color: var(--ink-2);
+        font-size: 15px;
+    }
+
+    .foot .brand {
+        font-size: 24px;
+    }
+
+    .foot .brand img {
+        width: 24px;
+        height: 24px;
+    }
+
+    .foot-links {
+        display: flex;
+        gap: 72px;
+    }
+
+    .foot-links div {
+        display: grid;
+        align-content: start;
+        gap: 10px;
+    }
+
+    .foot-links h2 {
+        margin: 0 0 4px;
+        color: var(--ink-3);
+        font: 500 13px / 1.4 var(--sans);
+        letter-spacing: 0;
+    }
+
+    .foot-note {
+        padding: 22px var(--pad) 40px;
+        border-top: 1px solid var(--line);
+        color: var(--ink-3);
+        font-size: 13.5px;
+    }
+
+    @media (max-width: 640px) {
+        .foot-in {
+            flex-direction: column;
+        }
+
+        .foot-links {
+            gap: 48px;
+        }
+    }
+</style>

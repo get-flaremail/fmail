@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { NIGHT_MEDIA } from '../theme.ts'
+
+interface Props extends HTMLAttributes<'img'> {
+    name: 'clouds-back' | 'clouds-front' | 'cloud-puff'
+}
+
+const SIZES = {
+    'clouds-back': { width: 2400, height: 900 },
+    'clouds-front': { width: 2400, height: 460 },
+    'cloud-puff': { width: 1000, height: 420 },
+}
+
+const { name, ...rest } = Astro.props
+---
+
+<picture>
+    <source media={NIGHT_MEDIA.system} srcset={`/images/${name}-night.webp`} data-night />
+    <img src={`/images/${name}.webp`} alt="" {...SIZES[name]} {...rest} />
+</picture>

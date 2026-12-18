@@ -1,0 +1,74 @@
+---
+import { Font } from 'astro:assets'
+import Footer from '../components/Footer.astro'
+import Header from '../components/Header.astro'
+import Icons from '../components/Icons.astro'
+import '../styles/global.css'
+import { NIGHT_MEDIA, THEME_KEY } from '../theme.ts'
+
+interface Props {
+    title: string
+    description: string
+    preview: string
+}
+
+const { title, description, preview } = Astro.props
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const image = new URL('/images/og.jpg', Astro.site)
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="theme-color" content="#0a1430" media={NIGHT_MEDIA.system} data-night />
+        <meta name="theme-color" content="#a9d0ff" />
+        <script is:inline define:vars={{ NIGHT_MEDIA, THEME_KEY }}>
+            let choice = 'system'
+            try {
+                choice = localStorage.getItem(THEME_KEY) ?? 'system'
+            } catch {
+            }
+            if (choice !== 'light' && choice !== 'dark') choice = 'system'
+            const root = document.documentElement
+            const dark =
+                choice === 'dark' ||
+                (choice === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+            root.dataset.theme = dark ? 'dark' : 'light'
+            root.dataset.themeChoice = choice
+            if (choice !== 'system') {
+                const follow = () => {
+                    for (const night of document.querySelectorAll('[data-night]')) {
+                        night.setAttribute('media', NIGHT_MEDIA[choice])
+                    }
+                }
+                const watcher = new MutationObserver(follow)
+                follow()
+                watcher.observe(root, { childList: true, subtree: true })
+                addEventListener('DOMContentLoaded', () => watcher.disconnect())
+            }
+        </script>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={preview} />
+        <meta property="og:image" content={image} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <Font cssVariable="--serif" preload={[{ style: 'normal' }]} />
+        <Font cssVariable="--sans" preload />
+    </head>
+    <body>
+        <Icons />
+        <a class="skip" href="#main">Skip to the content</a>
+        <Header />
+        <slot />
+        <Footer />
+    </body>
+</html>

@@ -1,0 +1,67 @@
+---
+import { type DocsPage, pathOf } from './docs.ts'
+
+interface Props {
+    pages: readonly DocsPage[]
+    current: DocsPage
+}
+
+const { pages, current } = Astro.props
+const groups = Map.groupBy(pages, (page) => page.data.group)
+---
+
+<div class="groups">
+    {
+        [...groups].map(([group, list]) => (
+            <div>
+                <p class="group">{group}</p>
+                <ul>
+                    {list.map((page) => (
+                        <li>
+                            <a href={pathOf(page)} aria-current={page.id === current.id ? 'page' : undefined}>
+                                {page.data.title}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        ))
+    }
+</div>
+
+<style>
+    .groups {
+        display: grid;
+        gap: 28px;
+    }
+
+    .group {
+        margin-bottom: 8px;
+        padding: 0 10px;
+        color: var(--ink-3);
+        font-size: 12.5px;
+        font-weight: 500;
+    }
+
+    a {
+        display: block;
+        padding: 6px 10px;
+        border-radius: 8px;
+        color: var(--ink-2);
+        font-size: 14.5px;
+        line-height: 1.4;
+        transition:
+            background-color 0.2s,
+            color 0.2s;
+    }
+
+    a:hover {
+        color: var(--ink);
+    }
+
+    a[aria-current="page"] {
+        background: var(--mist);
+        color: var(--ink);
+        font-weight: 500;
+    }
+</style>

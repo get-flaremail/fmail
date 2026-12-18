@@ -1,0 +1,61 @@
+---
+title: Manage your mailbox
+summary: Open setup again at any time to see your mailbox, fix its domain, verify recipients, read the account's usage, or remove the mailbox.
+group: Running it
+order: 11
+---
+
+## Open setup again
+
+Open [setup.flaremail.app](https://setup.flaremail.app/) in the browser where you set up the mailbox. It keeps your token for 400 days. In another browser, it asks for a token again. Setup then shows one page with these parts: **Tell a friend**, **Your mailbox**, **Domain**, **Recipients** on the free plan, **Usage** and **Remove the mailbox**.
+
+**Your mailbox** shows the domain, the addresses, the mail app's address and the Worker's version. Its two buttons sign you in, as they did after setup.
+
+## Domain
+
+| Row | Says | The fix |
+| --- | --- | --- |
+| Receiving | On, or Needs a fix | Fix receiving |
+| All mail | Comes to this mailbox, or goes somewhere else | Deliver all mail here |
+| Sending | On, Needs its DNS records, or Off | Turn sending on |
+
+**Check the DNS records** lists the domain's records for mail, each one **In place**, **Missing** or **Different**. **Add the missing records** adds them. Addresses that have a rule of their own in Email Routing are listed too: their mail does not come to the mailbox.
+
+<Figure shot="manage-domain.webp" alt="Setup's Domain, Recipients and Usage" caption="Domain, Recipients and Usage" />
+
+## Recipients
+
+On Cloudflare's free plan, the mailbox sends only to verified addresses, and forwards copies only to them. Type an address under **Address to verify**, and select **Add**. Cloudflare mails the address a link. It shows **Waiting for its link** until someone opens the link, then **Verified**.
+
+The mail app links here when Cloudflare does not send to someone, with the address filled in. Cloudflare does not allow removing an address in the first minutes after it was added.
+
+## Usage
+
+**Usage** shows the whole account's numbers, as Cloudflare reports them, next to the free plan's limits: Worker requests, database rows written and read, files in R2, the mailbox database, and mail sent today. The daily counts start again at midnight UTC.
+
+<Figure shot="manage-usage.webp" alt="Setup's Usage, and Remove the mailbox" caption="Usage, and Remove the mailbox" />
+
+See [Limits and the free plan](/docs/limits/) for what each limit means.
+
+## Upgrades
+
+Setup has no upgrade button. Each time you open it, it upgrades the mail Worker if its own release is newer. Your mail, settings, people and devices stay. When a new release is out, owners see **Open setup to upgrade to the latest version** in the mail app.
+
+## Forget the token
+
+**Forget the token**, at the top of setup, makes the browser forget the token and your choices. Your mailbox keeps working. To manage it again, enter a token. To end the token for good, delete it in the Cloudflare dashboard.
+
+## Remove the mailbox
+
+Removing undoes setup: the domain's routing rules go back to what they were. Two choices are ticked at first:
+
+- **Delete the mail**: the mail Worker, its database, and every message and file. Without it, the mailbox stays in your account with all of its mail, and gets no new mail.
+- **Turn sending off**: Email Sending for the mailbox's domains. Their DMARC records stay.
+
+<Note kind="warning">
+
+Deleted mail cannot come back. Download what you want to keep first.
+
+</Note>
+
+Your domains stay, with their other records, and so does Email Routing. Delete the API token in the dashboard when you no longer need it.

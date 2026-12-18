@@ -1,0 +1,104 @@
+/* The text of a docs page, which its MDX file writes. The parts that MDX makes carry no scope of
+   a component, so these rules are global, under .prose. */
+
+.prose {
+    color: var(--ink-2);
+    font-size: 16.5px;
+    line-height: 1.7;
+}
+
+.prose > * + * {
+    margin-top: 16px;
+}
+
+.prose h2 {
+    margin-top: 56px;
+    color: var(--ink);
+    font: 400 34px / 1.15 var(--serif);
+    letter-spacing: -0.01em;
+}
+
+.prose h3 {
+    margin-top: 36px;
+    color: var(--ink);
+    font: 600 18px / 1.4 var(--sans);
+}
+
+.prose > h2 + *,
+.prose > h3 + * {
+    margin-top: 12px;
+}
+
+.prose strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.prose a {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s;
+}
+
+.prose a:hover {
+    text-decoration-color: currentColor;
+}
+
+.prose ul {
+    padding-left: 22px;
+    list-style: disc;
+}
+
+.prose ol {
+    padding-left: 22px;
+    list-style: decimal;
+}
+
+.prose li + li {
+    margin-top: 6px;
+}
+
+.prose li::marker {
+    color: var(--ink-3);
+}
+
+.prose :not(pre) > code {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--chip);
+    color: var(--ink);
+}
+
+.prose .table {
+    margin: 28px 0;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.prose th {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--mist);
+    color: var(--ink);
+    font-weight: 600;
+    text-align: left;
+}
+
+.prose td {
+    padding: 10px 16px;
+    vertical-align: top;
+}
+
+.prose tr + tr td {
+    border-top: 1px solid var(--line);
+}

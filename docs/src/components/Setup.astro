@@ -1,0 +1,293 @@
+---
+import Clouds from './Clouds.astro'
+import Icon from './Icon.astro'
+
+const NEEDS = [
+    { thing: 'A Cloudflare account.', detail: 'The free plan is enough.' },
+    {
+        thing: 'A domain on Cloudflare.',
+        detail: "It must use Cloudflare's DNS, and its mail must not go to another provider.",
+    },
+    {
+        thing: 'An API token.',
+        detail: "Setup links to Cloudflare's page, where the permissions that it needs are filled in.",
+    },
+]
+
+const STEPS = [
+    'Check the API token',
+    'Choose the account',
+    'Choose the domain',
+    'Create storage for mail',
+    'Install the mail Worker',
+    'Publish the Worker on workers.dev',
+    'Connect this device',
+    'Turn on Email Routing',
+    'Turn on sending',
+    'Deliver all mail to the mailbox',
+]
+---
+
+<section class="setup" id="setup" aria-labelledby="setup-title">
+    <div class="setup-text">
+        <h2 id="setup-title">Get your inbox in under 30 seconds.</h2>
+        <p class="lede">Setup installs your mailbox in your own Cloudflare account, and later upgrades or removes it. You need three things:</p>
+        <ol class="needs">
+            {NEEDS.map((need) => <li><b>{need.thing}</b> {need.detail}</li>)}
+        </ol>
+        <div class="actions">
+            <a class="btn btn-primary" href="https://setup.flaremail.app/">Set up yours</a>
+            <a class="btn btn-line" href="/docs/setup/">Read the docs</a>
+        </div>
+    </div>
+
+    <div class="setup-sky">
+        <Clouds name="clouds-front" class="clouds clouds-setup" loading="lazy" />
+        <figure class="steps" aria-label="The steps of setup">
+            <div class="steps-head">
+                <span class="steps-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>setup.flaremail.app</span>
+            </div>
+            <p class="steps-title">Setting up lumen.test</p>
+            <ol class="steps-list">
+                {STEPS.map((step, i) => <li style={`--i: ${i}`}>{step}</li>)}
+            </ol>
+            <p class="steps-done" style={`--i: ${STEPS.length}`}><Icon name="check" />Your mailbox is ready</p>
+        </figure>
+    </div>
+</section>
+
+<script>
+    const steps = document.querySelector('.steps')
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)').matches
+
+    if (steps && motion) {
+        steps.classList.add('is-waiting')
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (!entry?.isIntersecting) return
+                steps.classList.replace('is-waiting', 'is-running')
+                observer.disconnect()
+            },
+            { threshold: 0.6 }
+        )
+        observer.observe(steps)
+    }
+</script>
+
+<style>
+    .setup {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .setup-text {
+        align-self: center;
+        padding: 120px 56px 120px var(--pad);
+    }
+
+    .setup h2 {
+        margin: 0;
+        font-size: clamp(40px, 1.8vw + 26px, 52px);
+    }
+
+    .setup-sky {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        place-items: center;
+        padding: 80px 56px 104px;
+        overflow: hidden;
+        background:
+            radial-gradient(500px 260px at 50% 105%, rgb(255 226 206 / 0.55), transparent 70%),
+            linear-gradient(#b8ccfb, #d9e4ff 55%, #eef2ff);
+    }
+
+    .clouds-setup {
+        bottom: -80px;
+        z-index: -1;
+        width: 1500px;
+    }
+
+    .needs {
+        display: grid;
+        gap: 14px;
+        margin-top: 26px;
+        counter-reset: need;
+    }
+
+    .needs li {
+        position: relative;
+        padding-left: 40px;
+        color: var(--ink-2);
+        font-size: 16px;
+        line-height: 1.6;
+        counter-increment: need;
+    }
+
+    .needs li::before {
+        content: counter(need);
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--tint);
+        color: var(--link);
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .needs b {
+        color: var(--ink);
+        font-weight: 600;
+    }
+
+    .steps {
+        width: min(440px, 100%);
+        overflow: hidden;
+        border-radius: 22px;
+        background: var(--card);
+        box-shadow:
+            0 0 0 1px var(--card-line),
+            0 40px 80px -40px rgb(28 60 120 / 0.45);
+    }
+
+    .steps-head {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        height: 42px;
+        padding: 0 16px;
+        border-bottom: 1px solid var(--line);
+        background: var(--card-2);
+        color: var(--ink-3);
+        font-size: 12.5px;
+    }
+
+    .steps-dots {
+        display: flex;
+        gap: 6px;
+    }
+
+    .steps-dots i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--dots);
+    }
+
+    .steps-title {
+        padding: 28px 32px 10px;
+        font: 400 30px / 1.1 var(--serif);
+        letter-spacing: -0.01em;
+    }
+
+    .steps-list {
+        display: grid;
+        padding: 6px 32px 0;
+        font-size: 15px;
+    }
+
+    .steps-list li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 35px;
+        padding: 4px 0;
+        line-height: 1.4;
+    }
+
+    .steps-list li::before {
+        content: "";
+        flex: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background:
+            #23a16b
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+            center / 12px no-repeat;
+    }
+
+    .steps-done {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 18px 32px 32px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: var(--ok);
+        color: var(--ok-ink);
+        font-weight: 600;
+    }
+
+    .steps-done .icon {
+        width: 18px;
+        height: 18px;
+        stroke-width: 2.4;
+    }
+
+    .is-waiting li {
+        color: var(--ink-3);
+    }
+
+    .is-waiting li::before {
+        background-color: transparent;
+        background-size: 0;
+        box-shadow: inset 0 0 0 1.5px var(--line-strong);
+    }
+
+    .is-waiting .steps-done {
+        opacity: 0;
+        translate: 0 8px;
+    }
+
+    .is-running li,
+    .is-running li::before,
+    .is-running .steps-done {
+        transition:
+            color 0.3s,
+            background-color 0.3s,
+            background-size 0.3s,
+            box-shadow 0.3s,
+            opacity 0.5s,
+            translate 0.5s;
+        transition-delay: calc(var(--i) * 240ms + 150ms);
+    }
+
+    @media (max-width: 900px) {
+        .setup {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .setup-text {
+            padding: 96px var(--pad) 64px;
+        }
+
+        .setup-sky {
+            padding: 64px 24px 88px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .setup-sky {
+            padding: 48px 16px 72px;
+        }
+    }
+
+    :global([data-theme="dark"]) .setup-sky {
+        background:
+            radial-gradient(500px 260px at 50% 105%, rgb(120 90 200 / 0.3), transparent 70%),
+            linear-gradient(#1b2559, #18204a 55%, #161e44);
+    }
+
+    :global([data-theme="dark"]) .steps {
+        box-shadow:
+            0 0 0 1px var(--card-line),
+            0 40px 80px -40px rgb(0 0 0 / 0.8);
+    }
+</style>

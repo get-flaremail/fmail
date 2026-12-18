@@ -1,0 +1,95 @@
+---
+import Clouds from './Clouds.astro'
+---
+
+<section class="finale" aria-labelledby="finale-title">
+    <Clouds name="cloud-puff" class="puff puff-finale" loading="lazy" />
+    <Clouds name="clouds-front" class="clouds clouds-finale" loading="lazy" />
+    <div class="finale-copy">
+        <h2 id="finale-title">Mail of your own, <em>in your own cloud</em>.</h2>
+        <p>Set up a mailbox for your domain, or try the demo first.</p>
+        <div class="actions">
+            <a class="btn btn-primary btn-lg" href="https://setup.flaremail.app/">Set up yours</a>
+            <a class="btn btn-glass btn-lg" href="https://inbox.flaremail.app/demo/">Try the demo</a>
+        </div>
+    </div>
+</section>
+
+<style>
+    .finale {
+        position: relative;
+        isolation: isolate;
+        padding: calc(var(--pad) + 96px) calc(var(--pad) + 32px) calc(var(--pad) + 160px);
+        overflow: hidden;
+        background:
+            radial-gradient(900px 420px at 50% 110%, rgb(255 226 206 / 0.55), transparent 70%),
+            linear-gradient(#a3cbff, #c6e0ff 45%, #e6f1ff);
+        text-align: center;
+        clip-path: inset(0 round 0);
+    }
+
+    @supports (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+            .finale {
+                animation: finale-fill linear both;
+                animation-timeline: view();
+                animation-range: entry 60% contain 30%;
+            }
+        }
+    }
+
+    @keyframes finale-fill {
+        from {
+            clip-path: inset(var(--pad) round 24px);
+        }
+    }
+
+    .finale-copy {
+        position: relative;
+        z-index: 2;
+    }
+
+    .finale h2 {
+        margin: 0;
+        font-size: clamp(42px, 3.2vw + 24px, 68px);
+    }
+
+    .finale p {
+        margin-top: 18px;
+        color: var(--ink-2);
+        font-size: 18px;
+    }
+
+    .finale .actions {
+        justify-content: center;
+    }
+
+    .clouds-finale {
+        bottom: -60px;
+        z-index: 1;
+        width: 1900px;
+    }
+
+    .puff-finale {
+        top: 30px;
+        right: -140px;
+        width: 520px;
+        opacity: 0.8;
+    }
+
+    @media (max-width: 640px) {
+        .finale {
+            padding: calc(var(--pad) + 76px) calc(var(--pad) + 16px) calc(var(--pad) + 140px);
+        }
+    }
+
+    :global([data-theme="dark"]) .finale {
+        background:
+            radial-gradient(900px 420px at 50% 110%, rgb(110 80 190 / 0.3), transparent 70%),
+            linear-gradient(#0a1430, #13224a 45%, #1a2c58);
+    }
+
+    :global([data-theme="dark"]) .puff {
+        opacity: 0.7;
+    }
+</style>

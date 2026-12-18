@@ -1,0 +1,16 @@
+---
+interface Props {
+    values: readonly string[]
+}
+
+const { values } = Astro.props
+---
+
+{
+    values.map((value, at) => (
+        <>
+            {at > 0 && ', '}
+            <code>{value}</code>
+        </>
+    ))
+}

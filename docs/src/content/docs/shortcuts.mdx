@@ -1,0 +1,32 @@
+---
+title: Keyboard shortcuts
+summary: The mail app has Gmail's keys. Press ? in the app to see them all.
+group: Mail
+order: 6
+---
+
+import { keysIn } from './shortcuts.ts'
+
+## Anywhere
+
+<Table head={['Keys', 'What they do']} rows={keysIn('anywhere')} />
+
+## In a list or a conversation
+
+<Table head={['Keys', 'What they do']} rows={keysIn('both')} />
+
+## In a list
+
+<Table head={['Keys', 'What they do']} rows={keysIn('list')} />
+
+## In a conversation
+
+<Table head={['Keys', 'What they do']} rows={keysIn('conversation')} />
+
+## Good to know
+
+- For <Keys keys={['g', 'i']} />, press the second key within a second and a half.
+- The keys do nothing while you type, while a window or a menu has the focus, or while you hold Ctrl, ⌘ or Alt.
+- In a message, Ctrl+Enter or ⌘+Enter sends it.
+
+<Figure shot="shortcuts.webp" alt="The list of keyboard shortcuts in the mail app" caption="The keys in the app, after ?" />

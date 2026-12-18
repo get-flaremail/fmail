@@ -1,0 +1,103 @@
+---
+title: Set up your mailbox
+summary: Setup installs FlareMail in your Cloudflare account. You give it an API token and choose a domain, and it does the rest.
+group: Get started
+order: 2
+---
+
+import { FREE_PLAN } from '../../facts.ts'
+import { PERMISSION_ROWS, STEP_ROWS } from './setup.ts'
+
+## Before you start
+
+- A Cloudflare account.
+- A domain on Cloudflare that uses Cloudflare DNS. If its mail goes to another provider, setup leaves the domain alone.
+- R2, turned on once in the dashboard. Cloudflare asks you to confirm a subscription there. Up to {FREE_PLAN.files} of files is free.
+
+Setup runs at [setup.flaremail.app](https://setup.flaremail.app/). You can also [run your own copy](/docs/self-host/), on your computer or in your Cloudflare account.
+
+## Create the API token
+
+1. Open setup, and select **Create a token**. Cloudflare's page opens, with the permissions that setup needs already filled in.
+2. Choose your account, and the domains for mail. Then create the token and copy it.
+3. Paste the token into **API token**, and select **Continue**.
+
+<Figure shot="setup-token.webp" alt="Setup asks for a Cloudflare API token" caption="Connect your Cloudflare account" />
+
+The token has these permissions. Setup uses each one for one job:
+
+<Table head={['Permission', 'What setup does with it']} rows={PERMISSION_ROWS} />
+
+Setup keeps the token in a cookie that only its server can read, and stores nothing. [Privacy and security](/docs/privacy/) has the details.
+
+## Choose the domain
+
+If the token reaches several accounts, setup first asks you to choose one. Then it lists the account's domains. Mail for every address at the domain that you choose comes to your mailbox. You choose which addresses go to the inbox later, in the mail app.
+
+Choose **Send and receive**, or **Receive only**. You can turn sending on later, under **Domain**.
+
+<Figure shot="setup-domain.webp" alt="Setup lists the domains of the account" caption="A domain that setup cannot use is shown, with the reason" />
+
+Setup cannot use a domain when it says one of these:
+
+| Setup says | Why |
+| --- | --- |
+| Cloudflare is waiting for its nameservers to change. | The domain is not active yet. |
+| It uses another DNS provider, and Email Routing needs Cloudflare DNS. | The domain has a partial setup. |
+| Your token cannot manage this domain. Add it to the token to use it. | The token's resources leave the domain out. |
+| Its mail goes to Google Workspace. Remove its MX records in the dashboard to use it here. | Another provider gets its mail. Setup does not change its records. |
+
+### When the domain has a catch-all rule
+
+The mailbox needs the domain's catch-all rule, so that all of the domain's mail comes to it. If the rule forwards mail or sends it to another Worker, setup asks first. You can deliver it to the mailbox, or deliver it to the mailbox and keep forwarding mail for other addresses to the same place, or choose another domain.
+
+## What setup does
+
+Setup then works through its steps, and shows each one as it goes:
+
+<Table head={['Step', 'What it does']} rows={STEP_ROWS} />
+
+The last three steps run on the first setup of a domain only. Setup runs in one tab at a time. If you close the tab, open setup again: it checks each step, and goes on where it stopped.
+
+<Figure shot="setup-working.webp" alt="Setup ticks off its steps" caption="Setup at work" />
+
+## Open your mailbox
+
+When setup is done, it shows **Your mailbox is ready**.
+
+1. Select **Open your mailbox**. It opens the mail app at your mailbox's address on workers.dev. **Open at inbox.flaremail.app** opens it there instead.
+2. Choose a username and password. You sign in with them on your other devices.
+3. Open **Settings**, then **Addresses**, and add the addresses that you use. See [Addresses](/docs/addresses/).
+
+<Figure shot="setup-ready.webp" alt="Setup shows that the mailbox is ready" caption="Your mailbox is ready" />
+
+<Note>
+
+Each button signs in one browser, once. Its link works for 10 minutes, and setup makes new links while the page is open.
+
+</Note>
+
+## If setup stops
+
+When setup needs something from you, it stops and shows a card. Each card says what to do:
+
+| The card | What to do |
+| --- | --- |
+| A permission is missing | Add the permission that it names to the token in the dashboard, or create a new token. Then select Check again. |
+| Add a domain to Cloudflare | The account has no domain. Add one that uses Cloudflare DNS, then select Check again. |
+| Turn on R2 | Select Open R2, turn R2 on in the dashboard, then select Check again. |
+| Mail for example.com goes to … | Its MX records point to another provider. Choose another domain, or remove those records and select Check again. |
+| Email Routing is not ready for example.com | Select Open Email Routing to see Cloudflare's message, then select Try again. |
+| Sending could not be turned on for example.com | Select Try again, or Receive only for now. You can turn sending on later, under Domain. |
+| Enter your API token again | This browser no longer has the token. Your mail is safe in your account. Enter the token again. |
+| The token is not valid | Create a new token, and select Enter a new token. |
+| Setup runs in another tab | Setup goes on in this tab when it finishes in the other one. |
+| Something went wrong | The card shows what went wrong. Select Try again. |
+
+Some waits go on by themselves: when the browser is offline, when Cloudflare asks setup to slow down, and when the account's Worker requests for the day are used up.
+
+## When setup is busy
+
+The setup service at setup.flaremail.app has a daily limit of its own. When it is used up, setup shows **Setup is busy today**. It works again at midnight UTC. Mailboxes that are set up already are not affected.
+
+Two other ways work at once: the phone app sets up a mailbox by itself, and [setup runs on your own computer](/docs/self-host/).

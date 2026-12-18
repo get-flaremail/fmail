@@ -1,0 +1,49 @@
+---
+import { SHOT_PIXEL_RATIO, shotOf } from './docs.ts'
+
+interface Props {
+    shot: string
+    alt: string
+    caption?: string
+}
+
+const { shot, alt, caption } = Astro.props
+const image = shotOf(shot)
+---
+
+<figure>
+    <a href={image.src} style={`max-width: ${image.width / SHOT_PIXEL_RATIO}px`}>
+        <img src={image.src} alt={alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+    </a>
+    {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+    figure {
+        margin: 36px 0;
+    }
+
+    a {
+        display: block;
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 14px;
+        background: var(--card);
+        box-shadow:
+            0 0 0 1px var(--line),
+            0 18px 40px -22px rgb(12 26 48 / 0.35);
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    figcaption {
+        margin-top: 12px;
+        color: var(--ink-3);
+        font-size: 14px;
+        text-align: center;
+    }
+</style>

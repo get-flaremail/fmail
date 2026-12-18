@@ -1,0 +1,32 @@
+---
+interface Props {
+    keys: readonly string[]
+}
+
+const { keys } = Astro.props
+---
+
+<span class="keys">
+    {
+        keys.map((key, at) => (
+            <>
+                {at > 0 && <span class="then">then</span>}
+                <kbd>{key}</kbd>
+            </>
+        ))
+    }
+</span>
+
+<style>
+    .keys {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+    }
+
+    .then {
+        color: var(--ink-3);
+        font-size: 13.5px;
+    }
+</style>
