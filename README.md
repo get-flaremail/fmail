@@ -6,11 +6,9 @@ Mail on your own domain, in your own Cloudflare account. FMail is a mail app in 
 
 ![Like Gmail, but under your control: the inbox in a browser and on an iPhone](.github/assets/hero.png)
 
-**[Try the demo](https://inbox.flaremail.app/demo/)** with made-up mail. It runs in your browser, and nothing you do leaves the tab.
-
 ![A short film of the demo: a photo, a star, a search and a new message](.github/assets/film.gif)
 
-The film is also in [full size](.github/assets/film.mp4).
+**[Try the demo](https://inbox.flaremail.app/demo/)** with made-up mail. It runs in your browser, and nothing you do leaves the tab.
 
 ## What it does
 
@@ -22,8 +20,6 @@ The film is also in [full size](.github/assets/film.mp4).
 - Keyboard shortcuts as in Gmail. Press `?` to see them.
 - Light and dark themes, and a layout for phones.
 
-![Search with Gmail's operators, every address at your domain, undo send and keyboard shortcuts](.github/assets/features.png)
-
 ## How it works
 
 FMail has three parts.
@@ -34,18 +30,7 @@ FMail has three parts.
 | **The setup app** | [setup.flaremail.app](https://setup.flaremail.app/), or your own copy | Installs, upgrades and removes your mailbox, with a Cloudflare API token. It also shows your domain's state, the account's usage and, on the free plan, its verified recipients. |
 | **The phone app** | Your phone | Mail, with setup built in. |
 
-![How mail moves: from anyone to Email Routing and your Worker, in your Cloudflare account, and then to you](.github/assets/your-account.png)
-
-Setup keeps your API token in this browser, in a cookie that page scripts cannot read, until you choose "Forget the token". The setup app's server passes each request on to Cloudflare, and stores nothing. The mail app never sees the token.
-
 ![Setup's steps, from checking the API token to delivering all mail to the mailbox](.github/assets/setup.png)
-
-### Good to know
-
-- **The free plan is enough.** It allows 100,000 Worker requests a day. The mail app shows a banner when storage runs low, or when the day's requests are used up.
-- **Sending on the free plan.** There, Cloudflare delivers only to addresses that you verified. The mail app tells you when a recipient needs it, and links to the right screen in setup.
-
-![The mail app on an iPhone, a tablet and an Android phone](.github/assets/every-screen.png)
 
 ## Run your own setup app
 
