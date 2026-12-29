@@ -6,7 +6,7 @@ import type { Browser, Page } from 'playwright-core'
 import { withBrowser } from '../checks/kit.mts'
 
 const DEMO = process.env.DEMO_URL ?? 'http://localhost:8791/demo'
-const SCREENS = path.resolve('.showcase/screens')
+const SCREENS = path.resolve('.workspace/showcase/screens')
 const TAKEN = path.resolve('.workspace/site-screens')
 const TARGET = path.resolve('docs/public/images')
 const NOW = new Date('2026-12-17T18:30:00')
@@ -72,7 +72,9 @@ await withBrowser(async (browser) => {
 
 for (const picture of PICTURES) {
     if (!existsSync(picture.from))
-        throw new Error(`Take the screens first, as .showcase/README.md says: ${picture.from}`)
+        throw new Error(
+            `Take the screens first, as .workspace/showcase/README.md says: ${picture.from}`
+        )
     const target = path.join(TARGET, picture.to)
     const run = spawnSync(
         'cwebp',
